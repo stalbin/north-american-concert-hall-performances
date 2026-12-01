@@ -1,0 +1,82 @@
+[
+ {
+  "title": "John Violinist Live!",
+  "date": "2026-12-13",
+  "time": "15:00",
+  "genre": "",
+  "venue": "Alexis & Jim Pugh Theater",
+  "url": "https://www.drphillipscenter.org/show/show-john-violinist-live-6ygb-6ygb",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/28092",
+  "note": "John Violinist Presents Classical"
+ },
+ {
+  "title": "John Violinist Live!",
+  "date": "2026-12-13",
+  "time": "18:00",
+  "genre": "",
+  "venue": "Alexis & Jim Pugh Theater",
+  "url": "https://www.drphillipscenter.org/show/show-john-violinist-live-6ygb-6ygb",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/28093",
+  "note": "John Violinist Presents Classical"
+ },
+ {
+  "title": "Tekalli Duo",
+  "date": "2026-12-19",
+  "time": "12:00",
+  "genre": "",
+  "venue": "Judson's Live",
+  "url": "https://www.drphillipscenter.org/show/tekalli-duo-q96t",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/29327",
+  "note": "Dr. Phillips Center Presents Music Classical"
+ },
+ {
+  "title": "Pianist With The Hair",
+  "date": "2027-01-20",
+  "time": "18:30",
+  "genre": "",
+  "venue": "Judson's Live",
+  "url": "https://www.drphillipscenter.org/show/pianist-with-the-hair-zl14",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/29452",
+  "note": "Dr. Phillips Center Presents Classical"
+ },
+ {
+  "title": "Pianist With The Hair",
+  "date": "2027-01-20",
+  "time": "20:30",
+  "genre": "",
+  "venue": "Judson's Live",
+  "url": "https://www.drphillipscenter.org/show/pianist-with-the-hair-zl14",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/29453",
+  "note": "Dr. Phillips Center Presents Classical"
+ },
+ {
+  "title": "Cleveland Orchestra",
+  "date": "2027-01-27",
+  "time": "19:30",
+  "genre": "",
+  "venue": "",
+  "url": "https://www.drphillipscenter.org/show/show-cleveland-orchestra-gos-7mr8-7mr8",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/28010",
+  "note": "Supported by Experience Kissimmee Dr. Phillips Center Presents Classical"
+ },
+ {
+  "title": "Munich Philharmonic",
+  "date": "2027-02-17",
+  "time": "19:30",
+  "genre": "",
+  "venue": "",
+  "url": "https://www.drphillipscenter.org/show/show-munich-philharmonic-gos-x2x6-x2x6",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/28011",
+  "note": "Supported by Experience Kissimmee Dr. Phillips Center Presents Classical"
+ },
+ {
+  "title": "London Symphony Orchestra",
+  "date": "2027-03-06",
+  "time": "19:30",
+  "genre": "",
+  "venue": "",
+  "url": "https://www.drphillipscenter.org/show/show-london-symphony-orchestra-gos-sbj2-sbj2",
+  "ticketUrl": "https://tickets.drphillipscenter.org/syos/performance/28012",
+  "note": "Supported by Experience Kissimmee Dr. Phillips Center Presents Classical"
+ }
+]
