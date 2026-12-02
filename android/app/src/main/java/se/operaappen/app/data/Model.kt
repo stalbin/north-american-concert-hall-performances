@@ -18,10 +18,10 @@ data class House(
     /** Husets tidszon, t.ex. "America/Los_Angeles". Datum och klockslag i datafilen gäller husets lokala tid. */
     val tz: String = "",
 ) {
-    /** Husets tidszon; okänd eller felaktig tidszon ger telefonens. Används när en föreställning läggs i kalendern. */
+    /** Husets tidszon; okänd eller felaktig tidszon ger telefonens. */
     val zone: ZoneId by lazy { runCatching { ZoneId.of(tz) }.getOrDefault(ZoneId.systemDefault()) }
 
-    /** Dagens datum där huset ligger – det som "från idag" utgår från för husets konserter. */
+    /** Dagens datum där huset ligger – det som "från idag" utgår från för husets föreställningar. */
     fun today(): LocalDate = LocalDate.now(zone)
 
     /** Namnet på appens språk; kyrilliska och grekiska namn visas med latinska bokstäver på övriga språk. */

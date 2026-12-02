@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Språk som kan väljas för appen under Inställningar → Appar → NA Concerts → Språk (Android 13+) -->
+<!-- Språk som kan väljas för appen under Inställningar → Appar → NA Opera → Språk (Android 13+) -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="es" />

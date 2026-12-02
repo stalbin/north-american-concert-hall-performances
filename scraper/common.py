@@ -1,4 +1,4 @@
-"""Gemensamma hjälpfunktioner för alla konserthus-hämtare."""
+"""Gemensamma hjälpfunktioner för alla operahus-skrapor."""
 from __future__ import annotations
 
 import html
@@ -13,12 +13,12 @@ import requests
 # GitHubs tid. EARLIEST_TZ är den tidszon där dygnet börjar sist: "idag" där är det tidigaste "idag"
 # någonstans på jorden, så den används som försiktig gräns när husets egen tidszon inte är känd.
 EARLIEST_TZ = "Etc/GMT+12"
-USER_AGENT = ("Mozilla/5.0 (compatible; NorthAmericanConcertHalls/1.0; "
-              "+https://github.com/Stalbin/north-american-concert-hall-performances)")
+USER_AGENT = ("Mozilla/5.0 (compatible; NorthAmericanOperaPerformances/1.0; "
+              "+https://github.com/Stalbin/north-american-opera-performances)")
 TIMEOUT = 30
 
 _session = requests.Session()
-_session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9,es;q=0.7,fr;q=0.6"})
+_session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9,es;q=0.8,fr;q=0.7"})
 
 
 def get(url: str, **kwargs) -> requests.Response:
@@ -65,9 +65,7 @@ class Performance:
         # Kända anteckningar lagras som nycklar så att appen kan visa dem på användarens språk
         if self.note.lower() in ("premiär", "premiere", "premiär!"):
             self.note = "premiere"
-        # Konserthusens genrer (sources/genres.py) sätts av hämtarna; övriga tolkas som förut
-        if self.genre not in CONCERT_GENRES:
-            self.genre = normalize_genre(self.genre, self.title)
+        self.genre = normalize_genre(self.genre, self.title)
         self.titles = {k: clean(v) for k, v in self.titles.items() if clean(v)}
         self.venues = {k: clean(v) for k, v in self.venues.items() if clean(v)}
         self.urls = {k: v for k, v in self.urls.items() if v}
@@ -124,10 +122,7 @@ def clean(s: str | None) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-# Konserthusens genrer i appen (samma lista som sources/genres.py)
-CONCERT_GENRES = ["Orkester", "Kammarmusik", "Recital", "Kör & vokal", "Opera", "Jazz", "Barn & familj", "Övrigt"]
-
-# Operahusens genrer (de gemensamma hämtarna använder dem; de översätts sedan i sources/genres.py)
+# Gemensamma genrer i appen
 GENRES = ["Opera", "Operett", "Balett/dans", "Musikal", "Konsert", "Barn & unga", "Övrigt"]
 
 # Svenska, danska och norska ord. Ordningen spelar roll vid delträffar (första träff vinner).

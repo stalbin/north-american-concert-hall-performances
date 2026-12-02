@@ -15,13 +15,12 @@ fun currentLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.ge
 /** Datafilen använder svenska genrenamn som nycklar; här visas de på appens språk. */
 @Composable
 fun genreLabel(key: String): String = when (key) {
-    "Orkester" -> stringResource(R.string.genre_orchestra)
-    "Kammarmusik" -> stringResource(R.string.genre_chamber)
-    "Recital" -> stringResource(R.string.genre_recital)
-    "Kör & vokal" -> stringResource(R.string.genre_choral)
     "Opera" -> stringResource(R.string.genre_opera)
-    "Jazz" -> stringResource(R.string.genre_jazz)
-    "Barn & familj" -> stringResource(R.string.genre_family)
+    "Operett" -> stringResource(R.string.genre_operetta)
+    "Balett/dans" -> stringResource(R.string.genre_dance)
+    "Musikal" -> stringResource(R.string.genre_musical)
+    "Konsert" -> stringResource(R.string.genre_concert)
+    "Barn & unga" -> stringResource(R.string.genre_children)
     "Övrigt" -> stringResource(R.string.genre_other)
     else -> key
 }

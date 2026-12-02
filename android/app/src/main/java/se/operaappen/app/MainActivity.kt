@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     OperaScreen(viewModel)
                     if (showWelcome.value) {
-                        WelcomeDialog(onDismiss = { store.welcomeShown = true; showWelcome.value = false })
+                        WelcomeDialog(price, onDismiss = { store.welcomeShown = true; showWelcome.value = false })
                     } else if (showReminder.value && (p is TrialPolicy.Phase.Reminder || p is TrialPolicy.Phase.Grace)) {
                         TrialReminderDialog(
                             p, price,

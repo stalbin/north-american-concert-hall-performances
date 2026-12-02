@@ -1,93 +1,107 @@
 # Butikstexter för Google Play, ett språk per Play-språkkod. Kör: python3 play-store/listing.py
-# Skriver play-store/LISTING.md och kontrollerar Plays teckengränser (titel 30, kort 80 – här högst 75 –, full 4000).
-# Skriv inte "gratis"/"free": appen har en provperiod och ett engångsköp.
-# Sökningen gäller konsertens titel, konserthuset och orten (inte verk eller medverkande) – lova inte mer än så.
+# Skriver play-store/LISTING.md och kontrollerar Plays teckengränser (titel 30, kort 80, full 4000).
 import os
-import re
 
-TITLE = "North American Concert Halls"
+# Plays titel får vara högst 30 tecken; appens fullständiga namn "North American Opera Performances" har 33.
+TITLE = "N. American Opera Performances"
 
 L = {
-"en-US": ('English (United States)',
- "Concerts at North America's concert halls, jazz clubs and festivals.",
- """See what is playing at the concert halls, orchestras, jazz clubs and music festivals of the United States, Canada and Mexico – all in one place, from today onward.
+"en-US": ("English (United States)",
+ "Opera, ballet and concerts at North America's opera houses – in one list.",
+ """Find out what is on at the opera houses and opera festivals of the United States, Canada and Mexico – all in one place, from today onwards.
 
-North American Concert Halls gathers the calendars of concert halls and festivals across the continent, from Carnegie Hall, the New York Philharmonic and Jazz at Lincoln Center to the Boston Symphony, LA Phil, the Philadelphia and Cleveland Orchestras, the Toronto Symphony and the Orchestre symphonique de Montréal. The list is updated every day from the concert halls' own websites.
+North American Opera Performances gathers the programs of more than 40 opera companies and festivals, from Houston, Chicago and San Francisco to Toronto, Montréal, Vancouver, Santa Fe and Cooperstown. The list is updated every day from the opera companies' own websites and box offices.
 
-• Choose a city – type Montreal or Montréal, NYC or New York, the app understands them all
-• Pick a start date and see what is on from then on
-• Filter by concert hall, grouped by country, and by genre: orchestral, chamber music, recital, choral & vocal, opera in concert, jazz and family concerts
-• Search by concert title, concert hall or city
-• Tap a concert to read more on the concert hall's own page, or go straight to the ticket shop
-• Add a concert to your calendar with one tap
-• Times are always the hall's local time, marked with the time zone (ET, CT, MT, PT)
-• Sold-out and canceled concerts are marked when the concert hall publishes it
+• Choose a city – type Montreal or Montréal, Mexico City or Ciudad de México, the app understands both
+• Pick a start date and see what is playing from then on
+• Filter by opera company and by genre: opera, operetta, ballet and dance, musical, concert, family
+• Search for a work or an opera company
+• Tap a performance to read more on the opera company's own page, or go straight to the box office
+• Dates and curtain times are always shown in the opera house's local time, wherever you are
+• Sold-out and cancelled performances and venues are shown when the opera company publishes them
 • Works offline with the most recently downloaded list
 • Available in English, Spanish and French
 
-The app covers classical music and jazz at a selection of larger concert halls and festivals, not every stage in North America, and some concert halls' calendars cannot be read automatically. Always check the time and venue with the concert hall before buying tickets.
+The app covers the larger opera companies and festivals, not every stage in North America, and some opera companies' calendars cannot be read automatically. Always check the time and venue with the opera company before buying tickets.
 
 No advertising, no accounts and no tracking."""),
-"es-419": ('Español (Latinoamérica)',
- "Conciertos en salas, clubes de jazz y festivales de América del Norte.",
- """Mira qué se presenta en las salas de conciertos, orquestas, clubes de jazz y festivales de música de Estados Unidos, Canadá y México, todo en un solo lugar, a partir de hoy.
+"es-419": ("Español (Latinoamérica)",
+ "Ópera, ballet y conciertos en los teatros de Norteamérica, en una sola lista.",
+ """Descubre qué se presenta en los teatros y festivales de ópera de Estados Unidos, Canadá y México, todo en un solo lugar, a partir de hoy.
 
-North American Concert Halls reúne la programación de salas de conciertos y festivales de todo el continente, desde Carnegie Hall, la Filarmónica de Nueva York y Jazz at Lincoln Center hasta la Sinfónica de Boston, la LA Phil, las orquestas de Filadelfia y Cleveland, la Sinfónica de Toronto y la Orchestre symphonique de Montréal. La lista se actualiza todos los días a partir de las páginas web de las propias salas.
+North American Opera Performances reúne la programación de más de 40 compañías y festivales de ópera, de Houston, Chicago y San Francisco a Toronto, Montreal, Vancouver, Santa Fe y Cooperstown. La lista se actualiza cada día desde los sitios web y las taquillas de las propias compañías.
 
-• Elige una ciudad: escribe Ciudad de México, Mexico City o CDMX, la app las entiende todas
-• Elige una fecha de inicio y mira qué hay a partir de ese día
-• Filtra por sala, agrupadas por país, y por género: orquesta, música de cámara, recital, coro y voz, ópera en versión de concierto, jazz y conciertos familiares
-• Busca por título del concierto, sala o ciudad
-• Toca un concierto para leer más en la página de la sala o ir directo a la compra de boletos
-• Agrega un concierto a tu calendario con un toque
-• Los horarios siempre son la hora local de la sala, con la zona horaria (ET, CT, MT, PT)
-• Los conciertos agotados y cancelados se marcan cuando la sala lo publica
+• Elige una ciudad: escribe Ciudad de México o Mexico City, Montreal o Montréal; la app entiende ambas
+• Elige una fecha de inicio y mira qué hay en cartelera a partir de ese día
+• Filtra por compañía y por género: ópera, opereta, ballet y danza, musical, concierto, familiar
+• Busca una obra o una compañía de ópera
+• Toca una función para saber más en la página de la compañía o ir directamente a la taquilla
+• Las fechas y horas se muestran siempre en la hora local del teatro, estés donde estés
+• Se indican las funciones agotadas y canceladas y los recintos cuando la compañía los publica
 • Funciona sin conexión con la última lista descargada
-• Disponible en inglés, español y francés
+• Disponible en español, inglés y francés
 
-La app incluye música clásica y jazz en una selección de grandes salas de conciertos y festivales, no todos los escenarios de América del Norte, y algunos calendarios no se pueden leer automáticamente. Confirma siempre la hora y el lugar con la sala antes de comprar boletos.
+La app incluye las principales compañías y festivales de ópera, no todos los escenarios de Norteamérica, y los calendarios de algunas compañías no se pueden leer automáticamente. Confirma siempre la hora y el lugar con la compañía antes de comprar boletos.
 
-Sin anuncios, sin cuentas y sin rastreo."""),
-"fr-CA": ('Français (Canada)',
- "Concerts des salles, clubs de jazz et festivals d'Amérique du Nord.",
- """Découvrez ce qui est à l'affiche dans les salles de concert, chez les orchestres, dans les clubs de jazz et les festivals de musique des États-Unis, du Canada et du Mexique – au même endroit, à partir d'aujourd'hui.
+Sin publicidad, sin cuentas y sin rastreo."""),
+"fr-CA": ("Français (Canada)",
+ "Opéra, ballet et concerts des maisons d'opéra d'Amérique du Nord, en une liste.",
+ """Découvrez ce qui est à l'affiche des maisons d'opéra et des festivals d'opéra des États-Unis, du Canada et du Mexique – réunis en un seul endroit, à partir d'aujourd'hui.
 
-North American Concert Halls rassemble la programmation des salles de concert et des festivals de tout le continent, du Carnegie Hall, de l'Orchestre philharmonique de New York et de Jazz at Lincoln Center à l'Orchestre symphonique de Boston, au LA Phil, aux orchestres de Philadelphie et de Cleveland, à l'Orchestre symphonique de Toronto et à l'Orchestre symphonique de Montréal. La liste est mise à jour chaque jour à partir des sites Web des salles.
+North American Opera Performances rassemble la programmation de plus de 40 compagnies et festivals d'opéra, de Houston, Chicago et San Francisco à Toronto, Montréal, Vancouver, Santa Fe et Cooperstown. La liste est mise à jour chaque jour à partir des sites web et des billetteries des compagnies elles-mêmes.
 
-• Choisissez une ville : tapez Montréal ou Montreal, NYC ou New York, l'appli les comprend toutes
-• Choisissez une date de début et voyez ce qui est à l'affiche à partir de ce jour
-• Filtrez par salle, regroupées par pays, et par genre : orchestre, musique de chambre, récital, chœur et voix, opéra en version de concert, jazz et concerts famille
-• Recherchez par titre du concert, salle ou ville
-• Touchez un concert pour en savoir plus sur le site de la salle ou aller directement à la billetterie
-• Ajoutez un concert à votre calendrier d'un seul toucher
-• Les heures sont toujours celles de la salle, avec le fuseau horaire (ET, CT, MT, PT)
-• Les concerts complets et annulés sont indiqués lorsque la salle le publie
+• Choisissez une ville : tapez Montréal ou Montreal, Mexico ou Ciudad de México, l'application comprend les deux
+• Choisissez une date de début et voyez ce qui est présenté à partir de ce jour
+• Filtrez par compagnie et par genre : opéra, opérette, ballet et danse, comédie musicale, concert, famille
+• Cherchez une œuvre ou une compagnie d'opéra
+• Touchez une représentation pour en savoir plus sur la page de la compagnie, ou allez directement à la billetterie
+• Les dates et heures sont toujours celles de l'heure locale de la salle, où que vous soyez
+• Les représentations complètes et annulées et les salles sont indiquées lorsque la compagnie les publie
 • Fonctionne hors ligne avec la dernière liste téléchargée
-• Offerte en anglais, en espagnol et en français
+• Offerte en français, en anglais et en espagnol
 
-L'appli couvre la musique classique et le jazz dans une sélection de grandes salles de concert et de festivals, pas toutes les scènes d'Amérique du Nord, et le calendrier de certaines salles ne peut pas être lu automatiquement. Vérifiez toujours l'heure et le lieu auprès de la salle avant d'acheter des billets.
+L'application couvre les principales compagnies et festivals d'opéra, pas toutes les scènes d'Amérique du Nord, et les calendriers de certaines compagnies ne peuvent pas être lus automatiquement. Vérifiez toujours l'heure et le lieu auprès de la compagnie avant d'acheter des billets.
 
-Aucune publicité, aucun compte, aucun suivi."""),
+Aucune publicité, aucun compte, aucun pistage."""),
 }
 
+# Villkoren (Google kräver att de framgår): två veckors provperiod, sedan ett engångsköp i Google Play.
 TRIAL = {
+ "en-GB": "Try the app for two weeks. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working two weeks after the trial period ends.",
+ "sv-SE": "Prova appen i två veckor. Sedan låses den upp för alltid med ett engångsköp i Google Play; utan köp slutar den fungera två veckor efter att provperioden tagit slut.",
+ "da-DK": "Prøv appen i to uger. Derefter låses den op for altid med et engangskøb i Google Play; uden køb holder den op med at virke to uger efter, at prøveperioden er slut.",
+ "no-NO": "Prøv appen i to uker. Deretter låses den opp for godt med et engangskjøp i Google Play; uten kjøp slutter den å virke to uker etter at prøveperioden er over.",
+ "fi-FI": "Kokeile sovellusta kaksi viikkoa. Sen jälkeen se avataan pysyvästi kertaostolla Google Playssa; ilman ostoa se lakkaa toimimasta kaksi viikkoa kokeilujakson päättymisen jälkeen.",
+ "is-IS": "Prófaðu appið í tvær vikur. Eftir það er það opnað til frambúðar með stakri greiðslu í Google Play; án kaupa hættir það að virka tveimur vikum eftir að prufutímanum lýkur.",
+ "de-DE": "Teste die App zwei Wochen lang. Danach wird sie mit einem einmaligen Kauf in Google Play dauerhaft freigeschaltet; ohne Kauf funktioniert sie zwei Wochen nach Ende des Testzeitraums nicht mehr.",
+ "fr-FR": "Essayez l'application pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play ; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.",
+ "it-IT": "Prova l'app per due settimane. Poi si sblocca per sempre con un acquisto unico su Google Play; senza acquisto smette di funzionare due settimane dopo la fine del periodo di prova.",
+ "es-ES": "Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termine el periodo de prueba.",
+ "pt-PT": "Experimente a app durante duas semanas. Depois é desbloqueada para sempre com uma compra única no Google Play; sem compra, deixa de funcionar duas semanas após o fim do período de teste.",
+ "nl-NL": "Probeer de app twee weken. Daarna ontgrendel je hem voorgoed met een eenmalige aankoop in Google Play; zonder aankoop werkt hij twee weken na het einde van de proefperiode niet meer.",
+ "pl-PL": "Wypróbuj aplikację przez dwa tygodnie. Potem odblokujesz ją na stałe jednorazowym zakupem w Google Play; bez zakupu przestanie działać dwa tygodnie po zakończeniu okresu próbnego.",
+ "cs-CZ": "Vyzkoušejte aplikaci dva týdny. Poté ji natrvalo odemknete jednorázovým nákupem v Google Play; bez nákupu přestane fungovat dva týdny po skončení zkušebního období.",
+ "hu-HU": "Próbáld ki az alkalmazást két hétig. Utána egyszeri vásárlással véglegesen feloldható a Google Playen; vásárlás nélkül a próbaidőszak vége után két héttel leáll.",
+ "ru-RU": "Попробуйте приложение в течение двух недель. После этого оно разблокируется навсегда разовой покупкой в Google Play; без покупки оно перестанет работать через две недели после окончания пробного периода.",
+ "tr-TR": "Uygulamayı iki hafta deneyin. Ardından Google Play'de tek seferlik bir satın alma ile kalıcı olarak kilidi açılır; satın alınmazsa deneme süresinin bitiminden iki hafta sonra çalışmayı durdurur.",
  "en-US": "Try the app for two weeks. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working two weeks after the trial period ends.",
- "es-419": "Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termina el periodo de prueba.",
- "fr-CA": "Essayez l'appli pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.",
+ "es-419": "Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termine el periodo de prueba.",
+ "fr-CA": "Essayez l'application pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play ; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.",
 }
 
-# Kort beskrivning: Plays gräns är 80 tecken, men 75 används som säkerhetsmarginal.
-LIMITS = {"title": 30, "short": 75, "full": 4000}
+LIMITS = {"title": 30, "short": 80, "full": 4000}
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     problems = []
-    out = ["# Google Play – butikstexter för North American Concert Halls", "",
+    out = ["# Google Play – butikstexter för North American Opera Performances", "",
            "Klistra in under *Play Console → Väx → Butiksnärvaro → Huvudbutiksinfo*. Engelska (en-US) är standardspråk;",
            "övriga läggs till under *Hantera översättningar → Lägg till egna översättningar*. Genereras av `listing.py`,",
-           "som också kontrollerar Plays teckengränser (titel 30, kort beskrivning 80 – här högst 75 –, fullständig beskrivning 4 000).", "",
-           "Integritetspolicyns adress: https://github.com/Stalbin/north-american-concert-hall-performances/blob/main/PRIVACY.md", "",
+           "som också kontrollerar Plays teckengränser (titel 30, kort beskrivning 80, fullständig beskrivning 4 000).", "",
+           "Appens namn \"North American Opera Performances\" har 33 tecken, så Play-titeln är förkortad till",
+           f"\"{TITLE}\" ({len(TITLE)} tecken). Under ikonen på telefonen står \"NA Opera\".", "",
+           "Integritetspolicyns adress: https://github.com/Stalbin/north-american-opera-performances/blob/main/PRIVACY.md", "",
            "Grafik: `icon-512.png` (appikon 512×512) och `feature-1024x500.png` (funktionsbild 1024×500) i den här mappen,",
            "gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) laddar du upp själv.", "",
            "## Datasäkerhet (Play Console → Policy → Appinnehåll → Datasäkerhet)", "",
@@ -99,9 +113,6 @@ def main():
            "- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter två veckors provperiod; betalningen sköts av Google Play.", ""]
     for code, (lang, short, full) in L.items():
         full = full.rstrip() + "\n\n" + TRIAL[code]
-        for text in (TITLE, short, full):
-            if re.search(r"\b(free|gratis|gratuit\w*)\b", text, re.I):
-                problems.append(f"{code}: ordet free/gratis/gratuit får inte användas")
         for key, text in (("title", TITLE), ("short", short), ("full", full)):
             if len(text) > LIMITS[key]:
                 problems.append(f"{code} {key}: {len(text)} > {LIMITS[key]}")

@@ -1,6 +1,6 @@
-"""Hämtar konserter från alla konserthus och skriver data/forestallningar.json.
+"""Hämtar föreställningar från alla operahus och skriver data/forestallningar.json.
 
-Körs en gång per dygn av GitHub Actions. Om ett konserthus inte går att hämta
+Körs en gång per dygn av GitHub Actions. Om ett operahus inte går att hämta
 (webbplatsen nere eller ombyggd) behålls husets föreställningar från förra
 körningen, så att appen inte plötsligt blir tom. Felet syns i "houses"-listan
 i JSON-filen och i Actions-loggen.
@@ -19,36 +19,19 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent / "sources"))
 
 from common import today_in  # noqa: E402
-from houses import HOUSES, REASSIGN, CFG, HOUSE_BY_ID, LATIN_NAMES, NAME_LANG_BY_COUNTRY  # noqa: E402
+from houses import HOUSES, REASSIGN, GENERIC_CFG, TNEW_CFG, HOUSE_BY_ID, LATIN_NAMES, NAME_LANG_BY_COUNTRY  # noqa: E402
 import generic  # noqa: E402
 import tnew  # noqa: E402
-import shared  # noqa: E402
-import cards  # noqa: E402
-import concert_custom  # noqa: E402
+import na_custom  # noqa: E402
 
-
-def _fetcher(hid: str):
-    """Hämtaren för ett hus enligt houses.py. Allt går sedan genom cards.finish: genre, bort med pop/rundvisningar,
-    bara kommande konserter."""
-    h, cfg = HOUSE_BY_ID[hid], CFG[hid]
-    if cfg.get("custom"):
-        raw = lambda: getattr(concert_custom, "fetch_" + cfg["custom"])(h, cfg)  # noqa: E731
-    elif "spektrix" in cfg:
-        raw = lambda: concert_custom.fetch_spektrix(h, cfg)  # noqa: E731
-    elif "cards" in cfg:
-        raw = lambda: cards.fetch_raw(h, cfg)  # noqa: E731
-    elif "tnew" in cfg:
-        raw = lambda: tnew.fetch_house(h, {**cfg, "genre": "", "exclude": None, "skip": None, "only": None})  # noqa: E731
-    elif "secutix" in cfg:
-        raw = lambda: shared.fetch_secutix(hid, cfg["secutix"], lang=cfg.get("lang", ""))  # noqa: E731
-    elif "koobin" in cfg:
-        raw = lambda: shared.fetch_koobin(hid, cfg["koobin"])  # noqa: E731
-    else:
-        raw = lambda: generic.fetch_house(h, {**cfg, "genre": "", "exclude": None, "only": None})  # noqa: E731
-    return lambda: cards.finish(h, cfg, raw())
-
-
-FETCHERS = {h["id"]: _fetcher(h["id"]) for h in HOUSES}
+FETCHERS = {
+    # Den generella hämtaren (schema.org/JSON-LD m.m.)
+    **{hid: (lambda h=hid: generic.fetch_house(HOUSE_BY_ID[h], GENERIC_CFG[h])) for hid in GENERIC_CFG},
+    # Biljettsystemet Tessitura (TNEW)
+    **{hid: (lambda h=hid: tnew.fetch_house(HOUSE_BY_ID[h], TNEW_CFG[h])) for hid in TNEW_CFG},
+    # Egna hämtare där de gemensamma inte räcker (ersätter dem för huset)
+    **na_custom.CUSTOM,
+}
 
 # Hus som normalt alltid har föreställningar. Ger de 0 räknas det som fel.
 ALWAYS_ACTIVE: set[str] = set()
@@ -163,8 +146,9 @@ def main(only: list[str] | None = None) -> int:
         house_meta.append(meta)
 
     all_perfs.sort(key=lambda p: (p["date"], p["time"] or "99:99", p["house"], p["title"]))
-    order = ["Orkester", "Kammarmusik", "Recital", "Kör & vokal", "Opera", "Jazz", "Barn & familj", "Övrigt"]
-    genres = sorted({p["genre"] for p in all_perfs}, key=lambda g: order.index(g) if g in order else 99)
+    genres = sorted({p["genre"] for p in all_perfs},
+                    key=lambda g: ["Opera", "Operett", "Balett/dans", "Musikal", "Konsert", "Barn & unga", "Övrigt"].index(g)
+                    if g in ["Opera", "Operett", "Balett/dans", "Musikal", "Konsert", "Barn & unga", "Övrigt"] else 99)
     data = {
         "version": 1,
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),

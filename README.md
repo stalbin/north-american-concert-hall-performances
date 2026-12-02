@@ -1,111 +1,150 @@
-# North American Concert Halls
+# North American Opera Performances
 
-Konserter på konserthus, hos orkestrar, på jazzklubbar och musikfestivaler i USA, Kanada och Mexiko – samlade i en Android-app,
-från idag och framåt. Appen gäller ett urval konserthus och festivaler – inte alla scener i Nordamerika – och säger det i appen.
-Bara klassisk musik och jazz tas med.
+Föreställningar på operahus och operafestivaler i USA, Kanada och Mexiko, samlade i en Android-app, från idag och framåt.
+Appen omfattar de större operahusen och festivalerna, inte alla scener i Nordamerika, och säger det i appen.
+Under ikonen på hemskärmen står det kortare "NA Opera" (ändras i `android/app/src/main/res/values/launcher.xml`).
+I Google Play får titeln vara högst 30 tecken, så där heter appen "N. American Opera Performances".
 
-Bygger på European Concert Halls (samma upplägg, samma betalmodell) med det nordamerikanska från North American Opera Performances:
-tidszon per hus med tidszonskod efter klockslaget (ET, CT, MT, MST för Arizona, PT), ortsalias (Montreal/Montréal, NYC, Mexico City/CDMX),
-husen grupperade per land (USA, Kanada, Mexiko) och tre språk: engelska, spanska och franska.
-(Under ikonen på hemskärmen står det kortare "NA Concerts"; ändra i `android/app/src/main/res/values/launcher.xml`.)
+Projektet bygger på European Opera Performances och har samma upplägg: GitHub hämtar spelschemat en gång per dygn och appen läser filen.
 
 ```
-konserthusens webbplatser ──(varje natt, GitHub Actions)──▶ data/forestallningar.json ──▶ appen
+operahusens webbplatser och biljettsystem ──(varje dag, GitHub Actions)──▶ data/forestallningar.json ──▶ appen
 ```
 
-## Husen och hur de hämtas
+## Tidszoner
 
-Husen listas i `scraper/houses.py`, ett hus per rad och grupperade per delstat/provins, med husets tidszon (`tz`, IANA-namn
-som `America/Chicago`). Alla datum och klockslag i datafilen gäller husets lokala tid. I dag (1 december 2026) finns
-**225 hus** – 195 i USA (alla 50 delstater och Puerto Rico), 23 i Kanada och 7 i Mexiko – med drygt 6 000 kommande
-föreställningar. Alla ICSOM-orkestrar är med utom Grant Park (Chicago) och Pacific Symphony (Costa Mesa).
+Varje hus har sin egen tidszon (`tz` i `scraper/houses.py`, t.ex. `America/Los_Angeles`).
 
-Orter som finns i flera delstater har delstatskoden i stadsnamnet ("Portland, ME" / "Portland, OR", "Charleston, SC" /
-"Charleston, WV", "Jackson, MS" / "Jackson, TN" / "Jackson, WY", "Springfield, MA" / "Springfield, IL",
-"Wilmington, DE" / "Wilmington, NC"); samma namn står i `android/…/ui/CityNames.kt`.
+- **Hämtningen:** alla datum och klockslag sparas i husets lokala tid. Tider med tidszon från biljettsystemen
+  (t.ex. `2027-01-22T19:30:00-06:00`) räknas om till husets tid, och "idag" räknas för varje hus i husets egen tidszon
+  (`today_for()` i `run.py`, `today_in()` i `common.py`). En föreställning i Los Angeles i kväll finns alltså kvar
+  i filen även när det redan är i morgon i New York eller hos GitHub (UTC).
+- **Appen:** "Från idag" jämför varje föreställning med dagens datum *där huset ligger* (`House.today()` i `Model.kt`).
+  En användare i Europa som tittar efter midnatt ser alltså fortfarande kvällens föreställningar i Los Angeles,
+  och de försvinner först när dagen är slut i Los Angeles. Klockslagen visas i husets lokala tid, och det står i appens "Om"-text.
+- Hämtningen körs 09:17 UTC, det vill säga tidig morgon i hela Nordamerika.
 
-Varje hus hämtas på ett av sätten nedan (`custom=` i `houses.py` väljer hämtaren i `scraper/sources/concert_custom.py`):
+## Hämtare
 
-| Sätt | Antal hus | Exempel | Kod |
-|---|---|---|---|
-| WordPress "The Events Calendar" (öppet REST-API) | 39 | Columbus Symphony, Richmond Symphony, Madison Symphony, Victoria Symphony, Zinco Jazz Club | `fetch_tribe` |
-| Biljettsystemet Tessitura (TNEW), samma öppna anrop som husets evenemangslista gör | 38 | Toronto Symphony, OSM, Cincinnati, Baltimore, Nashville, Virginia Symphony, Tafelmusik | `scraper/sources/tnew.py` |
-| Konsertsidorna (länkade från en översikt eller ur webbplatskartan), datumrad med klockslag; också datum utan årtal och flera datum på en rad | 26 | Milwaukee Symphony, Knoxville Symphony, RI Philharmonic, South Dakota Symphony, West Virginia Symphony | `fetch_datelines` |
-| Inläst för hand (se nedan) | 21 | Seattle Symphony, Atlanta Symphony, San Francisco Symphony, Minnesota Orchestra | `fetch_manual` |
-| Squarespace-kalender (öppen JSON) | 12 | Memphis Symphony, Tulsa Symphony, Music Toronto, The Rex | `fetch_squarespace` |
-| Biljettsystemet Spektrix (öppet API) | 11 | Calgary Philharmonic, Da Camera of Houston, New Haven Symphony | `fetch_spektrix` |
-| En programsida med datumrader (titel ovanför eller under) | 11 | Koerner Hall, Jackson Symphony, Wyoming Symphony, Vermont Philharmonic | `fetch_pagelines` |
-| schema.org/JSON-LD på kalendersidan | 10 | Dizzy's Club, Parker & Lenox, Cliburn Concerts | `scraper/sources/generic.py` |
-| schema.org/JSON-LD på varje konsertsida | 5 | Orchestre symphonique de Québec, NAC Orchestra, Saskatoon Symphony | `fetch_sitemap_jsonld` |
-| Egna hämtare för en plattform eller ett hus | 52 | Carnegie Hall (`fetch_carnegie`), LA Phil (`fetch_instances`), Chicago Symphony (`fetch_cso`), NY Phil (`fetch_made`), BSO (`fetch_bso`), Les Violons du Roy (`fetch_linkdates`), Hamilton Philharmonic (`fetch_wptime`), Centro de Bellas Artes, San Juan (`fetch_cbajson`), OFCM (`fetch_ofcm`), Sinfónica de Yucatán (`fetch_es_season`) | `concert_custom.py` |
+| Sätt | Hus |
+|---|---|
+| **Tessitura/TNEW** (`scraper/sources/tnew.py`): biljettsystemets öppna evenemangslista (`POST /api/products/productionseasons`), samma anrop som husets egen sida gör | Houston Grand Opera, The Dallas Opera, Minnesota Opera, Boston Lyric Opera, San Diego Opera, Opera Theatre of Saint Louis, Lyric Opera of Kansas City, The Atlanta Opera, Arizona Opera, Utah Opera (bara operaproduktionerna i Utah Symphony \| Utah Operas kassa), Portland Opera, Cincinnati Opera, Detroit Opera, Florida Grand Opera, Opera Colorado, Austin Opera, Sarasota Opera (inte andra arrangörer i operahuset), Virginia Opera, Opera San José, Vancouver Opera, Calgary Opera, Edmonton Opera |
+| **Generell hämtare** (`scraper/sources/generic.py`): schema.org/JSON-LD på kalendersidan, och med `follow=True` även på föreställningssidorna | LA Opera, Opera Philadelphia, The Santa Fe Opera, The Glimmerglass Festival, Pittsburgh Opera, Palm Beach Opera |
+| **Egna hämtare** (`scraper/sources/na_custom.py`) | Metropolitan Opera (manuell fil, se nedan), San Francisco Opera (webbplatsens kalender-JSON), Canadian Opera Company (kalenderflödet som coc.ca använder), Opéra de Montréal (produktionssidorna, med engelska titlar från den engelska sidan), Opéra de Québec (produktionssidorna) |
 
-Allt går sedan genom `cards.finish` (`scraper/sources/cards.py`): genre, bort med pop utan orkester, filmvisningar med
-orkester ("in Concert", Star Wars, Harry Potter …), galor, föredrag, generalrepetitioner, skolkonserter och rundvisningar,
-och bara kommande konserter. Pop med symfoniorkester tas med; en känd opera i konsertform ("Carmen in Concert") räknas
-inte som filmvisning. Genrerna och vad som sorteras bort: `scraper/sources/genres.py`.
+Gemensamma delar från European Opera ligger kvar: `common.py`, `generic.py`, `datetext.py`, `sources/shared.py`
+(datumtolkning, `fetch_secutix`, `fetch_koobin` och `_merge_en` för titlar på två språk), translitterering i appen (`data/Translit.kt`).
 
-Hus som stänger ute automatiska hämtningar med bot-skydd, captcha, kö eller spärr kringgås inte, användaragenten
-förfalskas inte och API-nycklar läses inte ut ur webbplatsernas kod. Se `HUS-SOM-SAKNAS.md` för vilka hus det gäller.
+### Metropolitan Opera – inläst för hand
 
-### Hus som läses in för hand
+Mets webbplats skickar automatiska hämtningar till en väntekö (queue-it) och visar en robotkontroll (Cloudflare).
+Skyddet kringgås inte. I stället läses säsongen in för hand till `scraper/manual/met-opera.json`, som den dagliga
+hämtningen använder (föreställningar som har passerat sorteras bort automatiskt):
 
-Några hus går bara att läsa i en vanlig webbläsare (kö, bot-skydd, reCAPTCHA, eller ett biljettsystem som bara visar
-listan med JavaScript). För dem sparar man sidan i webbläsaren (*Spara sida som*, hela sidan) i Hämtade filer och kör
-husets importskript. Skriptet skriver `scraper/manual/<hus-id>.json`, som laddas upp till repot; nattens hämtning läser
-filen (`custom="manual"`, `fetch_manual`). Kommande konserter som redan finns i filen behålls och de som passerat faller
-bort av sig själva, så det går att spara om några månader i taget. Instruktionerna (adress, filnamn, kommando) står överst
-i varje skript.
+1. Öppna https://www.metopera.org/calendar/ i din vanliga webbläsare, välj filtret **On Stage**, och spara varje
+   månad med Ctrl+S i `~/Downloads`.
+2. Kör `python3 scraper/manual/met_from_html.py ~/Downloads/"Calendar _ Metropolitan Opera"*.html`.
+3. Ladda upp den nya `scraper/manual/met-opera.json` till repot.
 
-| Hus | Skript | Vad som sparas |
-|---|---|---|
-| San Francisco Symphony | `sfsymphony_from_html.py` | kalendern, en månad per sida (numrera filerna 1…, 2…) |
-| Seattle Symphony (Benaroya Hall) | `seattle_from_html.py` | benaroyahall.org/calendar/?month=…, en månad per sida (1Calendar.html …) |
-| National Symphony Orchestra (Kennedy Center) | `nso_from_html.py` | konsertlistan "NSO Classical"; visas per program med spelperiod |
-| Minnesota Orchestra | `minnesota_from_html.py` | konsertlistan "Classical"; visas per program med spelperiod |
-| Atlanta Symphony Orchestra | `aso_from_html.py` | konsertlistan (concerts-tickets) |
-| Louisville Orchestra | `louisville_from_html.py` | evenemangssidan (rulla till slutet först) |
-| Charlotte Symphony | `charlotte_from_html.py` | programsidan, en fil per sida i listan |
-| Chattanooga Symphony & Opera | `chattanooga_from_html.py` | biljettsidan hos CueBox (klicka "Show More" först) |
-| Everett Philharmonic | `everett_from_html.py` | biljettsidans evenemangslista |
-| The Florida Orchestra | `tfo_from_html.py` | evenemangslistan |
-| Boston Philharmonic | `bostonphil_from_html.py` | säsongssidan |
-| Springfield Symphony (MA) | `springfield_from_html.py` | evenemangssidan |
-| Illinois Symphony | `ilsymphony_from_html.py` | konsertsidan |
-| Shreveport Symphony | `shreveport_from_html.py` | seriesidan |
-| Colorado Springs Philharmonic | `csphil_from_html.py` | evenemangssidan |
-| Lincoln's Symphony Orchestra | `lincoln_from_html.py` | events-and-single-tickets |
-| Dr. Phillips Center (Orlando) | `drphillips_from_html.py` | kalendern, klassiskt |
-| Kravis Center (West Palm Beach) | `kravis_from_html.py` | kalendern, klassiska konserter |
-| Orquesta Sinfónica de Minería | `mineria_from_html.py` | konsertsidan (sommarsäsongen när den publicerats) |
-| Savannah Philharmonic | `savphil_from_pdf.py` | säsongsöversikten som pdf (kräver pdftotext) |
-| Delaware Symphony (och andra hus i Salesforce PatronTicket) | `patronticket_from_html.py <hus-id>` | biljettsidans evenemangslista |
+Gör om det när Met lägger ut nästa säsong eller ändrar i schemat (några gånger per år). Inläst 29 november 2026:
+186 föreställningar 30 november 2026 – 24 juli 2027, inklusive American Ballet Theatres vårsäsong på Met. Utsålt och inställt syns inte.
 
-Skripten ligger i `scraper/manual/`.
+### Hus som inte går att hämta just nu (0 föreställningar)
 
-## Köra hämtningen lokalt
+| Hus | Varför |
+|---|---|
+| Lyric Opera of Chicago | Cloudflare svarar 403 (bot-skydd). |
+| Washington National Opera (Kennedy Center) | Cloudflare svarar 403 (bot-skydd). |
+| Ópera de Bellas Artes (inba.gob.mx) | Webbplatsen svarar 403 på automatiska hämtningar. Kan fungera från GitHubs servrar i USA. |
+| Seattle Opera | Datumen laddas med JavaScript efter en sessionskontroll, och TNEW-listan är tom. Kräver en egen hämtare i nästa omgång. |
+| Chicago Opera Theater | Datumen står bara i löptext på säsongssidan ("May 19 @7:30 PM"); egen hämtare behövs. |
+| Manitoba Opera, Pacific Opera Victoria, Opera Atelier | Webbplatserna svarar inte härifrån (anslutningen bryts). Kan fungera från GitHubs servrar i Nordamerika. |
+| Central City Opera, Des Moines Metro Opera, Spoleto Festival USA | Sommarfestivaler: 2027 års föreställningar är inte publicerade ännu (biljettsläpp i januari). De dyker upp automatiskt om festivalerna publicerar dem med schema.org; annars behövs egna hämtare. |
 
-```
-pip install -r scraper/requirements.txt pytest
-python -m pytest -q scraper/tests
-python scraper/run.py                 # alla hus
-python scraper/run.py carnegie-hall   # bara ett hus (övriga behåller förra körningens data)
-```
+Om ett hus slutar fungera behåller appen husets föreställningar från förra lyckade hämtningen. I `data/forestallningar.json`
+står då `"status": "gammal-data"` och felet under `houses`, och i Actions-loggen syns `[FEL]` för huset.
 
-## Appen
+## Lägga till ett hus
 
-`android/` – Kotlin och Jetpack Compose. Läser `data/forestallningar.json` från raw.githubusercontent.com
-(`operaDataUrl` i `android/gradle.properties`). Språk: engelska (standard), spanska och franska; strängarna genereras av
-`gen_strings.py` (`python3 gen_strings.py android/app/src/main/res`).
+1. Lägg till en rad i `scraper/houses.py` med husets tidszon, t.ex.
+   `H("nytt-hus", "Ny Opera", "Stad", "US", "https://…", "America/Chicago", tnew="tickets.nyopera.org")`
+   (TNEW) eller med `calendar=[…]` för den generella hämtaren.
+2. Säljer huset biljetter via Tessitura syns det ofta på biljettadressen (`my.`, `tickets.`, `secure.` …):
+   prova `https://<värd>/events`. Annars, skriv en egen hämtare i `na_custom.py` och lägg den i `CUSTOM`.
 
-- applicationId `com.north_american_concert_hall_performances.app` (Kotlin-paketet heter fortfarande `se.operaappen.app`)
-- Provperiod två veckor, därefter engångsköp i Google Play (Play Billing 8, produkt-id `unlock_app`); påminnelser,
-  låst skärm efter 28 dagar och välkomstruta som bara stängs med OK (`ui/Paywall.kt`, `data/Billing.kt`, `data/Trial.kt`,
-  testat i `TrialPolicyTest`)
-- Ikon och Play-grafik: `gen_icon/draw.py` och `gen_icon/play_graphics.py` (en egen, förenklad konsertmussla)
-- Butikstexter: `play-store/listing.py` → `play-store/LISTING.md` (en-US, es-419, fr-CA)
+Kör hämtningen lokalt: `pip install -r scraper/requirements.txt && python scraper/run.py`
+(eller bara vissa hus: `python scraper/run.py la-opera sf-opera`). Tester: `python -m pytest scraper/tests`.
 
-## GitHub Actions
+## I appen
 
-- `.github/workflows/data.yml` – hämtar konserterna varje natt och sparar `data/forestallningar.json`
-- `.github/workflows/build.yml` – bygger testversionen (APK, laddas upp först) och, om signeringsnyckeln finns som secrets
-  (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`), Play-versionen (AAB). versionCode = körningens nummer.
+- **Ort:** skriv en ort (Montreal och Montréal, Mexico City och Ciudad de México, NYC och New York fungerar). Orten sparas till nästa gång.
+- **Från datum:** välj ett valfritt framtida datum så börjar listan där.
+- **Operahus och genre:** filterknapparna under. Husen grupperas per land (USA, Kanada, Mexiko).
+- **Sök:** förstoringsglaset i titelraden söker på föreställning eller operahus.
+
+## Språk
+
+Appen finns på engelska, spanska och franska och följer telefonens språk (andra språk, även svenska, får engelska).
+På Android 13 och senare kan man välja språk bara för appen. Strängarna genereras med
+`python3 gen_strings.py android/app/src/main/res`; ortsnamnen finns i `ui/CityNames.kt` och sökaliasen i `CITY_ALIASES` i `ui/OperaViewModel.kt`.
+Opéra de Montréal publicerar titlarna på franska och engelska; appen väljer efter telefonens språk.
+
+## Butikstexter och grafik
+
+- `play-store/listing.py` skriver `play-store/LISTING.md` med butikstexter för en-US, es-419 och fr-CA och kontrollerar Plays teckengränser.
+  Texterna säger inte "gratis", eftersom appen kan bli betald.
+- `gen_icon/draw.py` ritar ikonen: samma egna förenklade teckning av Salle Le Peletier (Parisoperan 1821–1873) som i
+  European Opera, men inverterad – vitt hus på mörklila botten (`ikon_bakgrund` i `values/themes.xml`).
+  `python3 gen_icon/play_graphics.py` gör `play-store/icon-512.png` och `play-store/feature-1024x500.png`.
+
+## Provperiod och köp
+
+Appen fungerar i två veckor från första gången den öppnas. Därefter låses den upp med ett **engångsköp i Google Play**
+(Play Billing Library 8, `data/Billing.kt`; tidslinjen i `data/Trial.kt`, skärmarna i `ui/Paywall.kt`):
+
+| Dag | Vad som händer |
+|---|---|
+| 0 | välkomstruta första gången appen öppnas: två veckors provperiod, därefter engångsköp (visas en gång) |
+| 0–6 | appen fungerar som vanligt |
+| 7–13 | påminnelse när appen öppnas: "Provperioden slutar om X dagar" (Köp / Senare) |
+| 14–27 | provperioden är slut; påminnelse när appen öppnas: "appen slutar fungera om X dagar" |
+| från 28 | bara låssidan med köpknappen och "Redan köpt? Kontrollera igen" |
+
+Påminnelsen visas inte igen om den visats för mindre än en halvtimme sedan (byte av app, vriden skärm). Datumet för
+första öppningen följer med Androids säkerhetskopiering, och klockan räknas aldrig bakåt. Köpet sitter på
+Google-kontot och kontrolleras vid varje start; ett återbetalt köp låser appen igen. Köp bekräftas (acknowledge)
+direkt, annars betalar Google tillbaka dem efter tre dygn.
+
+**I Play Console:**
+1. *Tjäna pengar → Produkter → Produkter i appen → Skapa produkt*: produkt-id **`unlock_app`** (måste stämma med
+   `Billing.PRODUCT_ID`), namn t.ex. "North American Opera Performances", engångsköp. Aktivera produkten.
+2. Priset: i EU visar Google Play priset **inklusive moms** och betalar in momsen själv. För €1 plus moms anger du
+   priset per land med momsen påslagen (t.ex. €1,25 i Sverige), eller ett standardpris som Play räknar om per land.
+3. Köp kan bara provas med en version som laddats upp till Play (t.ex. *Testa → Intern testning*). Lägg in ditt
+   Google-konto under *Inställningar → Licenstestning*, så görs testköp utan att kortet debiteras.
+   Debug-APK:n från Actions kan inte göra köp; där visar köpknappen bara att köp inte är tillgängligt.
+
+Butikstexten (`play-store/listing.py`) och integritetspolicyn (`PRIVACY.md`) beskriver villkoren.
+Enhetstester för tidslinjen: `cd android && ./gradlew testDebugUnitTest`.
+
+## Kom igång
+
+1. **Skapa ett publikt repo** på GitHub, `Stalbin/north-american-opera-performances`, och ladda upp innehållet i den här mappen.
+   Repot måste vara publikt så att appen kan läsa datafilen utan inloggning.
+2. **Hämtningen** körs automatiskt varje dag (fliken *Actions* → *Hämta föreställningar* → *Run workflow* för att köra direkt).
+3. **Bygg appen:** *Actions* → *Bygg Android-appen*. Datafilens adress sätts automatiskt utifrån repots namn.
+4. **Google Play:** lägg upp signeringsnyckeln som hemligheter (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`),
+   så bygger samma körning även en AAB-fil att ladda upp i Play Console som en ny app.
+
+### App-id
+
+`com.north_american_opera_performances.app` (i `android/app/build.gradle.kts`). Ange samma paketnamn när appen skapas i Play Console.
+Det går inte att ändra efter första uppladdningen. Kotlin-paketet heter fortfarande `se.operaappen.app`; det syns inte för användarna.
+
+## Bygga lokalt
+
+Öppna `android/` i Android Studio, eller:
+`JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=~/Android/Sdk ./gradlew assembleDebug`.
+För signerade byggen lokalt: skapa `android/keystore.properties` med `storeFile`, `storePassword`, `keyAlias`, `keyPassword` (filen ignoreras av git).
+
+Sekretesspolicy: [PRIVACY.md](PRIVACY.md).

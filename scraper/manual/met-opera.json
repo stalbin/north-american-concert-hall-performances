@@ -1,0 +1,1867 @@
+{
+ "source": "https://www.metopera.org/calendar/",
+ "updated": "2026-11-29",
+ "note": "Inläst för hand från Mets kalender (met_from_html.py). Tider i ET.",
+ "performances": [
+  {
+   "title": "Jenůfa",
+   "date": "2026-11-30",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/jenufa/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19352",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-01",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19154",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2026-12-03",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19299",
+   "status": ""
+  },
+  {
+   "title": "Jenůfa",
+   "date": "2026-12-04",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/jenufa/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19353",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-05",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19156",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2026-12-05",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19300",
+   "status": ""
+  },
+  {
+   "title": "Maria Stuarda",
+   "date": "2026-12-06",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/maria-stuarda/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19333",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-08",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19157",
+   "status": ""
+  },
+  {
+   "title": "Maria Stuarda",
+   "date": "2026-12-09",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/maria-stuarda/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19334",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2026-12-10",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19301",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-11",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19271",
+   "status": ""
+  },
+  {
+   "title": "Maria Stuarda",
+   "date": "2026-12-12",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/maria-stuarda/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19335",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-12",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19158",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-13",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19272",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-15",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19159",
+   "status": ""
+  },
+  {
+   "title": "Maria Stuarda",
+   "date": "2026-12-16",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/maria-stuarda/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19336",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-17",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19276",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-18",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19161",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-19",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19278",
+   "status": ""
+  },
+  {
+   "title": "Maria Stuarda",
+   "date": "2026-12-19",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/maria-stuarda/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19337",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-20",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19280",
+   "status": ""
+  },
+  {
+   "title": "Maria Stuarda",
+   "date": "2026-12-22",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/maria-stuarda/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19338",
+   "status": ""
+  },
+  {
+   "title": "Samson et Dalila",
+   "date": "2026-12-23",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/samson-et-dalila/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19164",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-24",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19283",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-26",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19286",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-26",
+   "time": "18:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19341",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-28",
+   "time": "11:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19287",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2026-12-30",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19342",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2026-12-31",
+   "time": "18:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19364",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2027-01-02",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19343",
+   "status": ""
+  },
+  {
+   "title": "The Magic Flute—Holiday Presentation",
+   "date": "2027-01-02",
+   "time": "18:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/the-magic-flute/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19344",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-05",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19365",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-06",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19315",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19366",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-09",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19316",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-01-11",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19149",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-12",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19317",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-13",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19368",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-15",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19318",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-01-16",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19153",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-16",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19369",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-17",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19319",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-19",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19371",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-01-20",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19155",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-22",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19320",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-23",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19372",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-01-23",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19160",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-24",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19321",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-01-26",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19163",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-27",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19373",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-01-29",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19322",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-01-30",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19165",
+   "status": ""
+  },
+  {
+   "title": "La Fanciulla del West",
+   "date": "2027-01-30",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-fanciulla-del-west/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19374",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-08",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19185",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-03-09",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19195",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-11",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19187",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-03-12",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19221",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-03-13",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19196",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-13",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19188",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-03-15",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19222",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-16",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19189",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-03-17",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19199",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-03-19",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19223",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-20",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19190",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-03-20",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19200",
+   "status": ""
+  },
+  {
+   "title": "Laffont Grand Finals Concert",
+   "date": "2027-03-21",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "https://www.metopera.org/season/2026-27-special-presentation/laffont-grand-finals-concert/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19206",
+   "status": ""
+  },
+  {
+   "title": "The Eric and Dominique Laffont Grand Finals Concert",
+   "date": "2027-03-21",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "http://www.siriusxm.com/metropolitanopera",
+   "ticket_url": "http://www.siriusxm.com/metropolitanopera",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-22",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19191",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-03-23",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19224",
+   "status": ""
+  },
+  {
+   "title": "Der Rosenkavalier",
+   "date": "2027-03-24",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/der-rosenkavalier/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19355",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-03-25",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19201",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-03-26",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19225",
+   "status": ""
+  },
+  {
+   "title": "Der Rosenkavalier",
+   "date": "2027-03-27",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/der-rosenkavalier/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19356",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-03-27",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19192",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-03-29",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19202",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-03-30",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19226",
+   "status": ""
+  },
+  {
+   "title": "Der Rosenkavalier",
+   "date": "2027-03-31",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/der-rosenkavalier/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19357",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-04-01",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19193",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-02",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19203",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-04-03",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19227",
+   "status": ""
+  },
+  {
+   "title": "Silent Night",
+   "date": "2027-04-03",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/silent-night/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19194",
+   "status": ""
+  },
+  {
+   "title": "Der Rosenkavalier",
+   "date": "2027-04-04",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/der-rosenkavalier/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19358",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-06",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19204",
+   "status": ""
+  },
+  {
+   "title": "Der Rosenkavalier",
+   "date": "2027-04-07",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/der-rosenkavalier/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19359",
+   "status": ""
+  },
+  {
+   "title": "Manon",
+   "date": "2027-04-08",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/manon/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19228",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-09",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19205",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-10",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19207",
+   "status": ""
+  },
+  {
+   "title": "Der Rosenkavalier",
+   "date": "2027-04-10",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/der-rosenkavalier/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19360",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-04-11",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19167",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-13",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19208",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-15",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19209",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2027-04-16",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19302",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2027-04-17",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19303",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-04-17",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19168",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-18",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19210",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-04-20",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19170",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2027-04-22",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19304",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-04-23",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19211",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-04-24",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19173",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2027-04-24",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19305",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2027-04-25",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19306",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-04-27",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19174",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-04-28",
+   "time": "18:55",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/link/f83c402c77b147e2945026d0a360885c.aspx",
+   "ticket_url": "https://www.metopera.org/link/f83c402c77b147e2945026d0a360885c.aspx",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-04-28",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19328",
+   "status": ""
+  },
+  {
+   "title": "La Bohème",
+   "date": "2027-04-29",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/la-boheme/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19307",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-04-30",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19323",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-01",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19324",
+   "status": ""
+  },
+  {
+   "title": "Otello",
+   "date": "2027-05-01",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/otello/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19175",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-02",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19388",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-04",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19325",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-07",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19326",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-08",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19327",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-15",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19384",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-05-15",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19213",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-18",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19385",
+   "status": ""
+  },
+  {
+   "title": "Parsifal",
+   "date": "2027-05-20",
+   "time": "18:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/parsifal/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19231",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-05-22",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19214",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-22",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19386",
+   "status": ""
+  },
+  {
+   "title": "Diamond Jubilee: 60 Years at Lincoln Center",
+   "date": "2027-05-25",
+   "time": "17:55",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "http://www.siriusxm.com/metropolitanopera",
+   "ticket_url": "http://www.siriusxm.com/metropolitanopera",
+   "status": ""
+  },
+  {
+   "title": "Diamond Jubilee: 60 Years at Lincoln Center",
+   "date": "2027-05-25",
+   "time": "18:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "https://www.metopera.org/season/2026-27-special-presentation/diamond-jubilee/",
+   "ticket_url": "https://www.metopera.org/season/galas/2026-2027-season/Diamond-Jubilee_27_replyform/",
+   "status": ""
+  },
+  {
+   "title": "Parsifal",
+   "date": "2027-05-26",
+   "time": "18:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/parsifal/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19232",
+   "status": ""
+  },
+  {
+   "title": "Tosca",
+   "date": "2027-05-27",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/tosca/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19387",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-05-28",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19215",
+   "status": ""
+  },
+  {
+   "title": "Parsifal",
+   "date": "2027-05-29",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/parsifal/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19233",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-05-30",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19216",
+   "status": ""
+  },
+  {
+   "title": "Parsifal",
+   "date": "2027-06-01",
+   "time": "18:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/parsifal/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19234",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-06-04",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19217",
+   "status": ""
+  },
+  {
+   "title": "Parsifal",
+   "date": "2027-06-05",
+   "time": "12:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/parsifal/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19235",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-06-06",
+   "time": "15:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19218",
+   "status": ""
+  },
+  {
+   "title": "Mahler: Symphony No. 8",
+   "date": "2027-06-10",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "https://www.metopera.org/season/2026-27-season/mahler-symphony-no.-8",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19392",
+   "status": ""
+  },
+  {
+   "title": "Mahler: Symphony No. 8",
+   "date": "2027-06-11",
+   "time": "19:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "https://www.metopera.org/season/2026-27-season/mahler-symphony-no.-8",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19393",
+   "status": ""
+  },
+  {
+   "title": "Mahler: Symphony No. 8",
+   "date": "2027-06-12",
+   "time": "13:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Konsert",
+   "url": "https://www.metopera.org/season/2026-27-season/mahler-symphony-no.-8",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19394",
+   "status": ""
+  },
+  {
+   "title": "Aida",
+   "date": "2027-06-12",
+   "time": "20:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "",
+   "url": "https://www.metopera.org/season/2026-27-season/aida/",
+   "ticket_url": "https://www.metopera.org/smartseat?itemNumber=19219",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-06-16",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-06-17",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-06-17",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-06-18",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Isabella Boylston — 20+ Years with ABT",
+   "date": "2027-06-18",
+   "time": "22:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/post-performance-celebratory-toasts/isabella-boylston/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-06-19",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-06-19",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-22",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-23",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-23",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-24",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-24",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-25",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Thomas Forster — 20 Years with ABT",
+   "date": "2027-06-25",
+   "time": "22:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/post-performance-celebratory-toasts/thomas-forster/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "ABTKids – ABT",
+   "date": "2027-06-26",
+   "time": "11:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/abt-kids/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-26",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Manon - ABT",
+   "date": "2027-06-26",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/manon-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-06-28",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-06-29",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-06-30",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-06-30",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "James Whiteside — Farewell ABT Performance",
+   "date": "2027-06-30",
+   "time": "22:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/post-performance-celebratory-toasts/james-whiteside/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-07-01",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-07-02",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-07-03",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Giselle - ABT",
+   "date": "2027-07-03",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/giselle-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Christine Shevchenko — 20 Years With ABT",
+   "date": "2027-07-03",
+   "time": "22:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/post-performance-celebratory-toasts/christine-shevchenko/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-06",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-07",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-07",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-08",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-08",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-09",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-10",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "The Sleeping Beauty - ABT",
+   "date": "2027-07-10",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/the-sleeping-beauty-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-13",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-14",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-14",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-15",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-15",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-16",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-17",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Don Quixote - ABT",
+   "date": "2027-07-17",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/don-quixote-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-19",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Devon Teuscher — 20 Years With ABT",
+   "date": "2027-07-19",
+   "time": "22:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/post-performance-celebratory-toasts/devon-teuscher/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-20",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-21",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-21",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-22",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Herman Cornejo — Farewell ABT Performance",
+   "date": "2027-07-22",
+   "time": "22:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/post-performance-celebratory-toasts/herman-cornejo/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-23",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-24",
+   "time": "14:00",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  },
+  {
+   "title": "Swan Lake - ABT",
+   "date": "2027-07-24",
+   "time": "19:30",
+   "venue": "Metropolitan Opera House",
+   "genre": "Balett/dans",
+   "url": "https://www.metopera.org/season/2027-abt/swan-lake-abt/",
+   "ticket_url": "https://www.metopera.org/season/tickets/abt-subscription/",
+   "status": ""
+  }
+ ]
+}

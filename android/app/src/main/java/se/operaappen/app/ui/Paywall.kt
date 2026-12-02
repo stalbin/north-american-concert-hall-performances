@@ -36,12 +36,22 @@ private fun buyLabel(price: String?): String =
  * oavsiktligt tryck utanför rutan eller på bakåtknappen inte gömmer den innan den lästs.
  */
 @Composable
-fun WelcomeDialog(onDismiss: () -> Unit) {
+fun WelcomeDialog(price: String?, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
         title = { Text(stringResource(R.string.welcome_title)) },
-        text = { Text(stringResource(R.string.welcome_text)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.welcome_text))
+                Spacer(Modifier.height(8.dp))
+                // Priset från Google Play i köparens valuta; utan kontakt med Play ett ungefärligt pris
+                Text(
+                    if (price != null) stringResource(R.string.welcome_price, price)
+                    else stringResource(R.string.welcome_price_approx)
+                )
+            }
+        },
         confirmButton = { Button(onClick = onDismiss) { Text(stringResource(R.string.welcome_ok)) } },
     )
 }
