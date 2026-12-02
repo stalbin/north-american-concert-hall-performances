@@ -30,9 +30,27 @@ def tidy_title(raw: str) -> str:
     """Första textraden ur en TNEW-titel (som ibland är HTML med flera stycken), utan "FY27"-prefix.
     TITLAR MED VERSALER skrivs om till vanlig skrivning när föreställningen sparas (common.uncap)."""
     parts = [clean(x) for x in _BLOCK.split(raw or "") if x and not re.fullmatch(r"p|div|br|h\d|li", x, re.I)]
-    t = next((x for x in parts if x), "")
+    parts = [x for x in parts if x]
+    if len(parts) > 1 and re.match(r"\s*<p>\s*<em>[^<]*</em>\s*</p>", raw or ""):  # kursiv första rad = presentatör
+        parts = parts[1:]
+    while len(parts) > 1 and _PRESENTER.search(parts[0]):  # "Kansas City Symphony Presents" + "Handel's Messiah"
+        parts = parts[1:]
+    t = parts[0] if parts else ""
+    if len(parts) > 1 and re.search(r"(:|['’]s)$", t):  # "Steve Hackman's" + "Beethoven X Radiohead"
+        t = f"{t} {parts[1]}"
     t = re.sub(r"^FY\s?\d{2,4}\s+", "", t)
     return t
+
+
+_PRESENTER = re.compile(r"\bpresents?:?$", re.I)
+
+
+def presenter(raw: str) -> str:
+    """"Kansas City Ballet Presents" ur en TNEW-titel i flera stycken (Kauffman Center), annars tomt."""
+    parts = [clean(x) for x in _BLOCK.split(raw or "") if x and not re.fullmatch(r"p|div|br|h\d|li|em|strong", x, re.I)]
+    parts = [x for x in parts if x]
+    italic = re.match(r"\s*<p>\s*<em>[^<]*</em>\s*</p>", raw or "")
+    return parts[0] if len(parts) > 1 and (italic or _PRESENTER.search(parts[0])) else ""
 
 
 def _status(perf: dict) -> str:
@@ -128,7 +146,7 @@ def parse(house: dict, cfg: dict, prods: list[dict]) -> list[Performance]:
                 venue=venue,
                 city="" if city.lower() == house["city"].lower() else city,
                 url=prod.get("productionSeasonActionUrl") or ticket or house["web"], ticket_url=ticket,
-                status=_status(perf),
+                status=_status(perf), note=presenter(ptitle_raw),
             ))
     return out
 

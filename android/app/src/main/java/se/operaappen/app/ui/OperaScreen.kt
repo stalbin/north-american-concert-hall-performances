@@ -657,7 +657,7 @@ private fun HouseRow(h: House, checked: Boolean, onToggle: (String) -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(h.nameFor(currentLocale().language), style = MaterialTheme.typography.bodyLarge)
             val kind = when (h.season) {
-                "sommar" -> stringResource(R.string.season_summer)
+                "sommar", "festival" -> stringResource(R.string.season_summer)
                 "projekt" -> stringResource(R.string.season_project)
                 "distrikt" -> stringResource(R.string.season_district)
                 else -> ""

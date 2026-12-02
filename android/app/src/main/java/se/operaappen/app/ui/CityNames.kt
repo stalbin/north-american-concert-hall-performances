@@ -9,10 +9,11 @@ private val RAW = listOf(
     // USA
     "New York|es=Nueva York", "Philadelphia|es=Filadelfia|fr=Philadelphie", "Washington", "Boston",
     "Pittsburgh", "Cincinnati", "Detroit", "Atlanta", "Miami", "West Palm Beach", "Sarasota", "Norfolk",
-    "Cooperstown", "Charleston", "Chicago", "Minneapolis", "St. Louis|fr=Saint-Louis|es=San Luis",
+    "Cooperstown", "Charleston, SC", "Chicago", "Minneapolis", "St. Louis|fr=Saint-Louis|es=San Luis",
     "Kansas City", "Indianola", "Houston", "Dallas", "Austin", "Denver", "Central City", "Santa Fe",
-    "Salt Lake City", "Phoenix", "Tucson", "Los Angeles", "San Diego", "San Francisco", "San José|en=San Jose",
-    "Seattle", "Portland",
+    "Salt Lake City", "Colorado Springs", "West Palm Beach", "Miami", "Miami Beach", "Orlando", "Tampa", "Jacksonville", "Sarasota", "Phoenix", "Tucson", "Los Angeles", "Long Beach", "Pasadena", "San Diego", "San Francisco", "Sacramento", "San José|en=San Jose",
+    "Seattle", "Portland, ME", "Portland, OR", "Cleveland", "Urbana", "Peoria", "Springfield, MA", "Springfield, IL", "Indianapolis", "South Bend", "Baton Rouge", "New Orleans", "Shreveport", "Saint Paul", "Las Vegas", "Reno", "Mérida", "Hamilton", "Everett", "Ottawa", "Windsor", "St. Catharines", "Saskatoon", "Victoria", "Barre", "Norfolk", "Richmond", "Charleston, WV", "Milwaukee", "Madison", "La Crosse", "Casper", "San Juan", "Chattanooga", "Providence", "Sioux Falls", "Rapid City", "Memphis", "Knoxville", "Eugene", "Oklahoma City", "Tulsa", "Greenville", "Columbia", "Charlotte", "Durham", "Chapel Hill", "Hickory", "Winston-Salem", "Greensboro", "Raleigh", "Lincoln", "Omaha", "Billings", "Great Falls", "Hagerstown", "Annapolis", "College Park", "North Bethesda", "Topeka", "Lexington", "Louisville", "Lawrence", "Bangor", "Honolulu", "Boise", "Idaho Falls", "Des Moines", "Cedar Rapids", "Davenport", "Cedar Falls", "Sioux City", "Augusta", "New Haven", "Wilmington, DE", "Wilmington, NC", "Morrow", "Savannah", "Alpharetta", "Birmingham", "Mobile", "Anchorage", "Little Rock", "Fayetteville", "Cedar City", "El Paso", "Fort Worth", "Plano", "Lubbock", "Erie", "Lancaster", "Bethlehem", "Reading", "Canton", "Akron", "Toledo", "Dayton", "Columbus", "Bismarck", "Fargo", "Brooklyn", "Saratoga Springs", "Katonah", "Albany", "Syracuse", "Buffalo", "Rochester", "Albuquerque", "Princeton", "Newark", "Duluth", "Ann Arbor", "Grand Rapids", "Flint", "East Lansing", "Saginaw", "Grosse Pointe Farms", "Baltimore", "Nashville", "Lenox", "Jackson, MS", "Jackson, TN", "Jackson, WY", "Aspen", "Highland Park",
+    "New Orleans|fr=La Nouvelle-Orléans|es=Nueva Orleans",
     // Kanada
     "Toronto", "Montréal|en=Montreal|es=Montreal", "Québec|en=Quebec City|es=Quebec",
     "Winnipeg", "Calgary", "Edmonton", "Vancouver", "Victoria",

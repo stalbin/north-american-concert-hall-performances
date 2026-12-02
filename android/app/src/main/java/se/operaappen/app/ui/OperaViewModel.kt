@@ -40,7 +40,7 @@ data class UiState(
     /** Orter som finns i datan, för förslag under ortsrutan. */
     val knownCities: List<String> = emptyList(),
 ) {
-    /** Valt "från"-datum, eller null för "från idag" (som då räknas i varje hus egen tidszon, se SearchIndex.filter). */
+    /** Valt "från"-datum, eller null för "från idag" (som då räknas i varje hus egen tidszon, se filter). */
     val startDate: LocalDate?
         get() = fromDate?.takeIf { it.isAfter(LocalDate.now()) }
 
@@ -74,8 +74,8 @@ private class SearchIndex(s: Schedule) {
 
     fun filter(s: Schedule, st: UiState): List<Performance> {
         val start = st.startDate
-        // "Från idag" gäller dagens datum där huset ligger: en föreställning i Los Angeles i kväll visas
-        // även för den som redan har passerat midnatt i Europa, och försvinner först när dagen är slut i LA.
+        // "Från idag" gäller dagens datum där huset ligger: en konsert i Los Angeles i kväll visas även för den som
+        // redan har passerat midnatt i New York, och försvinner först när dagen är slut i LA.
         val houseToday = s.houses.associate { it.id to it.today() }
         val fallbackToday = LocalDate.now()
         val q = st.query.trim().lowercase()

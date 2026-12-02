@@ -1,6 +1,6 @@
 """Grafik för Google Play: appikon 512×512 och funktionsbild 1024×500.
 
-Bygger på samma teckning av Salle Le Peletier som appens ikon (draw.py), som i European Opera men inverterad: vitt hus på lila botten.
+Bygger på samma teckning (en konsertmussla) som appens ikon (draw.py).
 Kör från projektroten:  python3 gen_icon/play_graphics.py
 Skriver SVG-filer i play-store/ och gör PNG av dem med Firefox (huvudlöst) och ImageMagick.
 """
@@ -14,8 +14,8 @@ sys.path.insert(0, HERE)
 import draw  # noqa: E402  (fyller draw.S med teckningens former)
 
 OUT = os.path.join(os.path.dirname(HERE), "play-store")
-PURPLE = "#3B1F4E"
-DEEP = "#24122F"
+PURPLE = "#1E3557"  # marinblå (namnet kvar från operaappen)
+DEEP = "#0F1D33"
 GOLD = "#E6C989"
 CREAM = "#FBF6EC"
 
@@ -42,12 +42,12 @@ def placed(color: str, box_x: float, box_y: float, box_w: float, box_h: float) -
 
 
 def icon_svg() -> str:
-    # Samma uttryck som appikonen på telefonen: vit teckning på mörklila. Play rundar själv hörnen.
+    # Samma uttryck som appikonen på telefonen: marinblå teckning på vitt. Play rundar själv hörnen.
     size, pad = 512, 0.14
     inner = size * (1 - 2 * pad)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
-            f'<rect width="{size}" height="{size}" fill="{PURPLE}"/>'
-            + placed("#FFFFFF", size * pad, size * pad, inner, inner) + "</svg>")
+            f'<rect width="{size}" height="{size}" fill="#FFFFFF"/>'
+            + placed(PURPLE, size * pad, size * pad, inner, inner) + "</svg>")
 
 
 def feature_svg() -> str:
@@ -59,16 +59,16 @@ def feature_svg() -> str:
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
         f'<stop offset="0" stop-color="{PURPLE}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient></defs>'
         f'<rect width="{W}" height="{H}" fill="url(#g)"/>'
-        # ljus scen bakom byggnaden
-        f'<ellipse cx="270" cy="260" rx="230" ry="190" fill="{GOLD}" opacity="0.10"/>'
-        + placed(CREAM, 60, 70, 420, 360)
+        # ljus bakom huset
+        f'<ellipse cx="260" cy="260" rx="230" ry="190" fill="{GOLD}" opacity="0.10"/>'
+        + placed(CREAM, 50, 80, 410, 340)
         # text till höger, kort och språkneutral (appens namn)
-        + f'<line x1="540" y1="150" x2="540" y2="350" stroke="{GOLD}" stroke-width="2" opacity="0.7"/>'
-        f'<text x="572" y="220" fill="{CREAM}" font-family="{title_font}" font-size="48" font-weight="600">North American</text>'
-        f'<text x="572" y="284" fill="{CREAM}" font-family="{title_font}" font-size="48" font-weight="600">Opera</text>'
-        f'<text x="572" y="348" fill="{CREAM}" font-family="{title_font}" font-size="48" font-weight="600">Performances</text>'
-        f'<text x="578" y="400" fill="{GOLD}" font-family="{sub_font}" font-size="22" letter-spacing="2">'
-        'OPERA · BALLET · CONCERTS</text>'
+        + f'<line x1="510" y1="150" x2="510" y2="350" stroke="{GOLD}" stroke-width="2" opacity="0.7"/>'
+        f'<text x="540" y="215" fill="{CREAM}" font-family="{title_font}" font-size="50" font-weight="600">North American</text>'
+        f'<text x="540" y="285" fill="{CREAM}" font-family="{title_font}" font-size="50" font-weight="600">Concert</text>'
+        f'<text x="540" y="355" fill="{CREAM}" font-family="{title_font}" font-size="50" font-weight="600">Halls</text>'
+        f'<text x="543" y="400" fill="{GOLD}" font-family="{sub_font}" font-size="22" letter-spacing="2">'
+        'CLASSICAL · JAZZ · FESTIVALS</text>'
         "</svg>")
 
 

@@ -17,14 +17,14 @@ fun signingValue(key: String, env: String): String? =
     keystoreProps.getProperty(key) ?: System.getenv(env)
 
 val dataUrl: String = (project.findProperty("operaDataUrl") as String?)
-    ?: "https://raw.githubusercontent.com/Stalbin/north-american-opera-performances/main/data/forestallningar.json"
+    ?: "https://raw.githubusercontent.com/Stalbin/north-american-concert-hall-performances/main/data/forestallningar.json"
 
 android {
     namespace = "se.operaappen.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.north_american_opera_performances.app"
+        applicationId = "com.north_american_concert_hall_performances.app"
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()

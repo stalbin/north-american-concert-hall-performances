@@ -113,7 +113,7 @@ def fetch_secutix(house_id: str, base: str, genre: str = "", skip: str = "", lan
             date = _long_date(clean(day.get_text()) if day else "")
             if date:
                 out.append(Performance(house_id=house_id, title=title, date=date, time=_time(tm.get_text() if tm else ""),
-                                       genre=g, venue=venue, url=sel_url, ticket_url=sel_url))
+                                       genre=g, venue=venue, url=sel_url, ticket_url=sel_url, note=f"{topic} {desc}"))
             continue
         try:
             sel = BeautifulSoup(get_text(sel_url + (f"&lang={lang}" if lang else "")), "lxml")
@@ -128,6 +128,7 @@ def fetch_secutix(house_id: str, base: str, genre: str = "", skip: str = "", lan
             out.append(Performance(
                 house_id=house_id, title=title, date=dtv["data-date"], time=_time(tm.get_text() if tm else ""),
                 genre=g, venue=venue, url=sel_url, ticket_url=sel_url, status="utsalt" if "sold_out" in cls else "",
+                note=f"{topic} {desc}",
             ))
     return _future(out)
 
