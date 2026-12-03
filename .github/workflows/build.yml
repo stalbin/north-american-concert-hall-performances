@@ -14,7 +14,9 @@ jobs:
       run:
         working-directory: android
     env:
-      VERSION_CODE: ${{ github.run_number }}
+      # Play kräver att versionCode alltid ökar. Repot är nytt (körnumret började om på 1), så körnumret läggs
+      # ovanpå VERSION_BASE. Höj VERSION_BASE om Play säger att versionskoden redan har använts.
+      VERSION_BASE: "100"
       # Sätt variabeln CONCERT_DATA_URL under Settings → Secrets and variables → Actions → Variables
       ORG_GRADLE_PROJECT_operaDataUrl: ${{ vars.CONCERT_DATA_URL || format('https://raw.githubusercontent.com/{0}/main/data/forestallningar.json', github.repository) }}
     steps:
@@ -30,14 +32,38 @@ jobs:
       - name: Gör gradlew körbar
         run: chmod +x gradlew
 
+      - name: Sätt versionCode
+        run: |
+          echo "VERSION_CODE=$(( VERSION_BASE + ${{ github.run_number }} ))" >> "$GITHUB_ENV"
+          echo "versionCode $(( VERSION_BASE + ${{ github.run_number }} ))"
+
       - name: Läs in signeringsnyckel (om den finns)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-            echo "KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Ingen signeringsnyckel (KEYSTORE_BASE64 saknas): bara testversionen byggs."
+            exit 0
           fi
+          # Mellanslag och radbrytningar som följt med vid inklistringen tas bort
+          KS="$RUNNER_TEMP/upload.jks"
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$KS" 2>/dev/null; then
+            echo "::error::KEYSTORE_BASE64 är inte giltig base64 (${#KEYSTORE_BASE64} tecken). Gör om den med: base64 -w0 din-nyckel.jks"
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KS" -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
+            echo "::error::Nyckelfilen kunde inte öppnas: fel fil i KEYSTORE_BASE64 eller fel KEYSTORE_PASSWORD."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KS" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::Nyckelfilen har inget alias som heter det som står i KEY_ALIAS. Alias i filen:"
+            keytool -list -keystore "$KS" -storepass "$KEYSTORE_PASSWORD" | grep -i "entry" || true
+            exit 1
+          fi
+          echo "Signeringsnyckeln är inläst och stämmer med lösenordet och aliaset."
+          echo "KEYSTORE_FILE=$KS" >> "$GITHUB_ENV"
 
       - name: Bygg testversion (APK)
         run: ./gradlew --no-daemon assembleDebug
