@@ -16,6 +16,11 @@ final class Shop {
 
     private(set) var purchased: Bool
     private(set) var price: String?
+    /// Priset som visas: från App Store, eller i byggflödets skärmbilder ett exempelpris (`-screenshots -shotPrice "$0.99"`),
+    /// eftersom simulatorn inte har några produkter.
+    var shownPrice: String? {
+        price ?? (ProcessInfo.processInfo.arguments.contains("-screenshots") ? UserDefaults.standard.string(forKey: "shotPrice") : nil)
+    }
     private(set) var trialAvailable = false
     var message: Message?
 

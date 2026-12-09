@@ -27,13 +27,19 @@ jobs:
       - name: Välj iPhone-simulator
         id: sim
         run: |
+          # App Store kräver skärmbilder i 6,9" (1320×2868): iPhone 17 Pro Max eller 16 Pro Max, med senaste iOS
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, re, sys
           d = json.load(sys.stdin)["devices"]
           def ver(k):
               return [int(x) for x in re.findall(r"\d+", k.split("iOS")[-1])] if "iOS" in k else []
-          best = sorted((ver(k), x["name"], x["udid"]) for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone"))
-          print(best[-1][2])')
+          phones = [(ver(k), x["name"], x["udid"]) for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          for want in ("iPhone 17 Pro Max", "iPhone 16 Pro Max"):
+              hit = sorted(p for p in phones if p[1] == want)
+              if hit:
+                  print(hit[-1][2]); break
+          else:
+              sys.exit("Ingen iPhone 17/16 Pro Max-simulator: " + ", ".join(sorted({p[1] for p in phones})))')
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices | grep "$UDID"
 
@@ -56,24 +62,36 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
-          mkdir -p screenshots
-          for L in en es fr; do
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 || true
+          mkdir -p screenshots/butik screenshots/kop
+          shoot() {  # shoot <fil> <sekunder> [fler startflaggor]
+            F=$1; W=$2; shift 2
             xcrun simctl terminate "$UDID" "$BUNDLE" || true
-            xcrun simctl launch "$UDID" "$BUNDLE" -screenshots -AppleLanguages "($L)" -AppleLocale "$L"
-            sleep 25
-            xcrun simctl io "$UDID" screenshot "screenshots/$L.png"
-          done
+            xcrun simctl launch "$UDID" "$BUNDLE" -screenshots -AppleLanguages "(en)" -AppleLocale "en_US" "$@"
+            sleep "$W"
+            xcrun simctl io "$UDID" screenshot "screenshots/$F.png"
+          }
+          # Butikssidan (6,9"): listan, ortfiltret, husvalet och mörkt läge
+          shoot butik/1-list 25
+          shoot butik/2-city 15 -filter.city "Toronto"
+          shoot butik/3-houses 15 -shot houses
           xcrun simctl ui "$UDID" appearance dark
-          xcrun simctl terminate "$UDID" "$BUNDLE" || true
-          xcrun simctl launch "$UDID" "$BUNDLE" -screenshots -AppleLanguages "(en)" -AppleLocale "en_US"
-          sleep 15
-          xcrun simctl io "$UDID" screenshot "screenshots/en-dark.png"
+          shoot butik/4-dark 15
+          xcrun simctl ui "$UDID" appearance light
+          # App Store-granskningen av köpen (unlock_app: låssidan, trial_14_days: välkomstrutan).
+          # Simulatorn har inga produkter, så ett exempelpris visas (ändra om priset i App Store Connect ändras)
+          shoot kop/unlock_app-locked-en 12 -shot locked -shotPrice '$0.99'
+          shoot kop/trial-welcome-en 12 -shot welcome -shotPrice '$0.99'
+          for f in screenshots/*/*.png; do
+            echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"
+          done
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: iphone-skarmbilder
-          path: ios/screenshots/*.png
+          path: ios/screenshots/
 
       - uses: actions/upload-artifact@v4
         if: always()
