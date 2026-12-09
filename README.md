@@ -136,9 +136,11 @@ börjar inte om om appen installeras om. "Återställ köp" finns på låssidan 
 
 **Lägga ut i App Store** (kräver Apple Developer Program, 99 USD/år):
 1. Skapa appen i App Store Connect med bundle-id `com.north-american-concert-hall-performances.app`.
-2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `unlock_app` (priset) och `trial_14_days`
+2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `concerts_unlock_app` (priset) och `concerts_trial_14_days`
    med priset 0 och namnet "14-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod före ett
    engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan startar den.
+   Produkt-id:n är unika för hela utvecklarkontot, därför prefixet (`unlock_app` används redan av Arena-appen).
+   I Google Play heter engångsköpet fortfarande `unlock_app`.
 3. Signering och uppladdning till TestFlight läggs till i byggflödet när kontot är aktiverat.
 
 ## GitHub Actions
