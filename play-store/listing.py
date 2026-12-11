@@ -71,9 +71,9 @@ Aucune publicité, aucun compte, aucun suivi."""),
 }
 
 TRIAL = {
- "en-US": "Try the app for two weeks. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working two weeks after the trial period ends.",
- "es-419": "Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termina el periodo de prueba.",
- "fr-CA": "Essayez l'appli pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.",
+ "en-US": "Try the app for three days. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working when the trial period ends.",
+ "es-419": "Prueba la app durante tres días. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar cuando termina el periodo de prueba.",
+ "fr-CA": "Essayez l'application pendant trois jours. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner à la fin de la période d'essai.",
 }
 
 # Kort beskrivning: Plays gräns är 80 tecken, men 75 används som säkerhetsmarginal.
@@ -96,7 +96,7 @@ def main():
            "- Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.",
            "- Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.",
            "- Appåtkomst: alla funktioner är tillgängliga utan inloggning.",
-           "- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter två veckors provperiod; betalningen sköts av Google Play.", ""]
+           "- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter tre dygns provperiod; betalningen sköts av Google Play.", ""]
     for code, (lang, short, full) in L.items():
         full = full.rstrip() + "\n\n" + TRIAL[code]
         for text in (TITLE, short, full):

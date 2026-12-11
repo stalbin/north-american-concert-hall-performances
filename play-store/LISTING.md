@@ -16,7 +16,7 @@ gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) la
 - Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.
 - Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.
 - Appåtkomst: alla funktioner är tillgängliga utan inloggning.
-- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter två veckors provperiod; betalningen sköts av Google Play.
+- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter tre dygns provperiod; betalningen sköts av Google Play.
 
 ## English (United States) (en-US)
 
@@ -32,7 +32,7 @@ North American Concert Halls
 Concerts at North America's concert halls, jazz clubs and festivals.
 ```
 
-**Fullständig beskrivning** (1794 tecken)
+**Fullständig beskrivning** (1784 tecken)
 
 ```
 See what is playing at the concert halls, orchestras, jazz clubs and music festivals of the United States, Canada and Mexico – all in one place, from today onward.
@@ -54,7 +54,7 @@ The app covers classical music and jazz at a selection of larger concert halls a
 
 No advertising, no accounts and no tracking.
 
-Try the app for two weeks. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working two weeks after the trial period ends.
+Try the app for three days. After that it is unlocked for good with a one-time purchase in Google Play; without a purchase it stops working when the trial period ends.
 ```
 
 ## Español (Latinoamérica) (es-419)
@@ -71,7 +71,7 @@ North American Concert Halls
 Conciertos en salas, clubes de jazz y festivales de América del Norte.
 ```
 
-**Fullständig beskrivning** (1880 tecken)
+**Fullständig beskrivning** (1858 tecken)
 
 ```
 Mira qué se presenta en las salas de conciertos, orquestas, clubes de jazz y festivales de música de Estados Unidos, Canadá y México, todo en un solo lugar, a partir de hoy.
@@ -93,7 +93,7 @@ La app incluye música clásica y jazz en una selección de grandes salas de con
 
 Sin anuncios, sin cuentas y sin rastreo.
 
-Prueba la app durante dos semanas. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar dos semanas después de que termina el periodo de prueba.
+Prueba la app durante tres días. Después se desbloquea para siempre con una compra única en Google Play; sin compra, deja de funcionar cuando termina el periodo de prueba.
 ```
 
 ## Français (Canada) (fr-CA)
@@ -110,7 +110,7 @@ North American Concert Halls
 Concerts des salles, clubs de jazz et festivals d'Amérique du Nord.
 ```
 
-**Fullständig beskrivning** (2064 tecken)
+**Fullständig beskrivning** (2050 tecken)
 
 ```
 Découvrez ce qui est à l'affiche dans les salles de concert, chez les orchestres, dans les clubs de jazz et les festivals de musique des États-Unis, du Canada et du Mexique – au même endroit, à partir d'aujourd'hui.
@@ -132,5 +132,5 @@ L'appli couvre la musique classique et le jazz dans une sélection de grandes sa
 
 Aucune publicité, aucun compte, aucun suivi.
 
-Essayez l'appli pendant deux semaines. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner deux semaines après la fin de la période d'essai.
+Essayez l'application pendant trois jours. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner à la fin de la période d'essai.
 ```
