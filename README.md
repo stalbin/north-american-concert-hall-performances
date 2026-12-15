@@ -98,8 +98,8 @@ python scraper/run.py carnegie-hall   # bara ett hus (övriga behåller förra k
 `gen_strings.py` (`python3 gen_strings.py android/app/src/main/res`).
 
 - applicationId `com.north_american_concert_hall_performances.app` (Kotlin-paketet heter fortfarande `se.operaappen.app`)
-- Provperiod två veckor, därefter engångsköp i Google Play (Play Billing 8, produkt-id `unlock_app`); påminnelser,
-  låst skärm efter 28 dagar och välkomstruta som bara stängs med OK (`ui/Paywall.kt`, `data/Billing.kt`, `data/Trial.kt`,
+- Provperiod tre dygn, därefter engångsköp i Google Play (Play Billing 8, produkt-id `unlock_app`); påminnelse det
+  sista dygnet, låst skärm från dag 3 och välkomstruta som bara stängs med OK (`ui/Paywall.kt`, `data/Billing.kt`, `data/Trial.kt`,
   testat i `TrialPolicyTest`)
 - Ikon och Play-grafik: `gen_icon/draw.py` och `gen_icon/play_graphics.py` (en egen, förenklad konsertmussla)
 - Butikstexter: `play-store/listing.py` → `play-store/LISTING.md` (en-US, es-419, fr-CA)
@@ -125,19 +125,34 @@ Texter som bara finns i iPhone-appen (App Store i stället för Google Play, "Å
 `ios/ios_strings.py`. Allt i `ios/Generated` skapas om varje gång och ska inte ändras för hand.
 
 **Bygga.** En iPhone-app kan bara byggas med Apples Xcode på en Mac. Därför byggs den i GitHub Actions på en Mac
-(*Bygg iPhone-appen*, `.github/workflows/ios.yml`; gratis eftersom repot är publikt): skriptet körs, Xcode-projektet
+(*Bygg iPhone-appen*, `.github/workflows/ios.yml`; utan kostnad eftersom repot är publikt): skriptet körs, Xcode-projektet
 skapas med XcodeGen, appen byggs, testerna körs i en iPhone-simulator och skärmbilder på engelska, spanska och
 franska (och engelska i mörkt läge) sparas som artefakten **iphone-skarmbilder**. Om bygget misslyckas står felen
 överst på körningens sida. Med en Mac: `cd ios && python3 gen_ios.py && xcodegen generate && open App.xcodeproj`.
 
-**Provperiod och köp** fungerar som i Android-appen (två veckor, påminnelser, låst efter fyra veckor), men via
+**Flikar:** Konserter, Karta och Sparade, i båda apparna. Kartan har en markör per konserthus (MapKit på iPhone,
+MapLibre med kartbilder från OpenFreeMap på Android). *Nära mig* visar konserter inom 50 km; positionen frågas
+först när man trycker och lämnar aldrig telefonen. Stjärnan sparar en konsert i telefonen, med påminnelse som lokal
+notis kvällen före (kl. 18 i husets tidszon) och/eller två timmar före. Widgeten på iPhone visar de närmaste
+konserterna i ett valt land (små filer i `data/widget/<land>.json`, som hämtaren skriver varje natt); på Android
+visar den sparade konserter, annars de närmaste på de valda husen.
+
+**Husens positioner** ligger i `data/hus-koordinater.json` och läggs in i datafilen av `scraper/run.py` (lat, lon och
+`approx` när bara ortens position är känd). Filen byggs med `python3 scraper/geocode_houses.py` (OpenStreetMap via
+Nominatim, en fråga per sekund) när nya hus läggs till; hämtningen varje natt frågar inte Nominatim.
+Texterna för de nya funktionerna på engelska, spanska och franska finns i `gen_strings_features.py`
+(`python3 gen_strings_features.py android/app/src/main/res`), och iPhone-appen läser samma filer.
+
+**Provperiod och köp:** tre dygn från första öppningen, en påminnelse det sista dygnet, därefter låst tills appen köps. Det sker via
 App Store (StoreKit 2, `ios/App/Shop.swift`). Första öppningen sparas också i iPhonens nyckelring, så provperioden
-börjar inte om om appen installeras om. "Återställ köp" finns på låssidan och under Om appen, eftersom Apple kräver det.
+börjar inte om om appen installeras om. Raden överst i listan visar hur många dygn som är kvar och öppnar *Lås upp appen* (status, vad som låses, pris, köp och
+"Återställ köp"), som också nås under Om appen. Köpet ska alltid gå att nå, inte bara på låssidan: Apple avslog EU-operaappen enligt
+5.6 när låsningen inte syntes under granskningen. Anteckningar till granskaren finns i `ios/anteckningar-till-granskningen.txt`.
 
 **Lägga ut i App Store** (kräver Apple Developer Program, 99 USD/år):
 1. Skapa appen i App Store Connect med bundle-id `com.north-american-concert-hall-performances.app`.
-2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `concerts_unlock_app` (priset) och `concerts_trial_14_days`
-   med priset 0 och namnet "14-day Trial". Den senare är hur Apple vill att en tidsbegränsad provperiod före ett
+2. Under *Köp inom appen* skapa två icke förbrukningsbara produkter: `concerts_unlock_app` (priset) och `concerts_3_day_trial`
+   med priset 0 och namnet "3-day Trial" (namnet måste stämma med provperiodens längd). Den senare är hur Apple vill att en tidsbegränsad provperiod före ett
    engångsköp ska se ut (App Review Guidelines 3.1.1); välkomstrutan startar den.
    Produkt-id:n är unika för hela utvecklarkontot, därför prefixet (`unlock_app` används redan av Arena-appen).
    I Google Play heter engångsköpet fortfarande `unlock_app`.

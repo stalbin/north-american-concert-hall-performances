@@ -1,0 +1,26 @@
+Versionsinformation för version 1.1 (Google Play → Produktionsversion → Nyheter i den här versionen).
+Under 500 tecken per språk.
+
+<en-US>
+New in this version:
+• Map tab with all the concert halls
+• Near me: concerts within 50 km (30 miles) – your location stays on the phone
+• Save concerts with the star and get a reminder the evening before or two hours before
+• Home screen widget with your saved concerts or the next ones at your chosen concert halls
+</en-US>
+
+<es-419>
+Novedades de esta versión:
+• Pestaña Mapa con todas las salas de conciertos
+• Cerca de mí: conciertos a menos de 50 km; tu ubicación se queda en el teléfono
+• Guarda conciertos con la estrella y recibe un recordatorio la tarde anterior o dos horas antes
+• Widget para la pantalla de inicio con tus conciertos guardados o los próximos en las salas que elijas
+</es-419>
+
+<fr-CA>
+Nouveautés de cette version :
+• Onglet Carte avec toutes les salles de concert
+• Près de moi : les concerts dans un rayon de 50 km; votre position reste sur le téléphone
+• Enregistrez des concerts avec l'étoile et recevez un rappel la veille au soir ou deux heures avant
+• Widget pour l'écran d'accueil avec vos concerts enregistrés ou les prochains dans les salles choisies
+</fr-CA>

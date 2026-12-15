@@ -1,5 +1,5 @@
 # Butikstexter för Google Play, ett språk per Play-språkkod. Kör: python3 play-store/listing.py
-# Skriver play-store/LISTING.md och kontrollerar Plays teckengränser (titel 30, kort 80 – här högst 75 –, full 4000).
+# Skriver play-store/LISTING.md och APPSTORE.md och kontrollerar Plays teckengränser (titel 30, kort 80 – här högst 75 –, full 4000).
 # Skriv inte "gratis"/"free": appen har en provperiod och ett engångsköp.
 # Sökningen gäller konsertens titel, konserthuset och orten (inte verk eller medverkande) – lova inte mer än så.
 import os
@@ -76,6 +76,46 @@ TRIAL = {
  "fr-CA": "Essayez l'application pendant trois jours. Elle se débloque ensuite pour de bon avec un achat unique dans Google Play; sans achat, elle cesse de fonctionner à la fin de la période d'essai.",
 }
 
+# Nytt i 1.1: karta, Nära mig, sparade konserter med påminnelser och widget (efter sjätte punkten, kalendern).
+FEATURES = {
+ "en-US": ("Map with all the concert halls – tap one to see what is on there",
+           "Near me: concerts within 50 km (30 miles) of where you are; your location stays on the phone",
+           "Save concerts with the star and get a reminder the evening before or two hours before",
+           "Home screen widget with the next concerts"),
+ "es-419": ("Mapa con todas las salas de conciertos: toca una para ver qué se programa allí",
+            "Cerca de mí: conciertos a menos de 50 km de donde estás; tu ubicación se queda en el teléfono",
+            "Guarda conciertos con la estrella y recibe un recordatorio la tarde anterior o dos horas antes",
+            "Widget para la pantalla de inicio con los próximos conciertos"),
+ "fr-CA": ("Carte de toutes les salles de concert – touchez-en une pour voir ce qui y est présenté",
+           "Près de moi : les concerts dans un rayon de 50 km; votre position reste sur le téléphone",
+           "Enregistrez des concerts avec l'étoile et recevez un rappel la veille au soir ou deux heures avant",
+           "Widget pour l'écran d'accueil avec les prochains concerts"),
+}
+
+# App Store: samma villkor, men App Store i stället för Google Play, och att inget dras automatiskt (3.1.1).
+NO_AUTO_CHARGE = {
+ "en-US": "Nothing is charged automatically.",
+ "es-419": "No se cobra nada automáticamente.",
+ "fr-CA": "Rien n'est prélevé automatiquement.",
+}
+STORE_APPLE = {"en-US": ("in Google Play", "in the App Store"), "es-419": ("en Google Play", "en el App Store"),
+               "fr-CA": ("dans Google Play", "dans l'App Store")}
+
+
+def with_features(full: str, code: str) -> str:
+    """Lägger in de nya punkterna efter den sjätte punkten (lägg in i kalendern)."""
+    lines = full.split("\n")
+    bullets = [i for i, l in enumerate(lines) if l.startswith("• ")]
+    assert len(bullets) == 10, (code, len(bullets))
+    at = bullets[5] + 1
+    return "\n".join(lines[:at] + ["• " + f for f in FEATURES[code]] + lines[at:])
+
+
+def apple_trial(code: str) -> str:
+    a, b = STORE_APPLE[code]
+    return TRIAL[code].replace(a, b).replace("Google Play", "App Store") + " " + NO_AUTO_CHARGE[code]
+
+
 # Kort beskrivning: Plays gräns är 80 tecken, men 75 används som säkerhetsmarginal.
 LIMITS = {"title": 30, "short": 75, "full": 4000}
 
@@ -91,14 +131,19 @@ def main():
            "Grafik: `icon-512.png` (appikon 512×512) och `feature-1024x500.png` (funktionsbild 1024×500) i den här mappen,",
            "gjorda av `gen_icon/play_graphics.py`. Skärmbilder från telefonen (minst 2) laddar du upp själv.", "",
            "## Datasäkerhet (Play Console → Policy → Appinnehåll → Datasäkerhet)", "",
-           "- Samlar eller delar appen användardata? **Nej.** Appen hämtar bara en offentlig datafil och sparar filterval lokalt.",
+           "- Samlar eller delar appen användardata? **Nej.** Appen hämtar en offentlig datafil och sparar filterval och sparade",
+           "  konserter lokalt. Positionen (Nära mig) används bara i telefonen för att räkna avstånd och lämnar den aldrig,",
+           "  så den räknas inte som insamlad. Om Play frågar varför appen har positionsbehörighet: \"Visa konserter",
+           "  inom 50 km (Nära mig). Positionen behandlas bara på enheten och sparas eller skickas inte.\"",
+           "- Notiser: används bara för påminnelser om konserter som användaren själv har sparat.",
+           "- Kartbilderna (Android) hämtas från OpenFreeMap; ingen position skickas, bara vilket kartområde som visas.",
            "- Krypteras data under överföring? **Ja** (https till raw.githubusercontent.com).",
            "- Kan användare begära att data raderas? Ingen data samlas in; lokala inställningar raderas när appen avinstalleras.",
            "- Annonser: **Nej**. Målgrupp: alla åldrar, men appen riktar sig inte särskilt till barn.",
            "- Appåtkomst: alla funktioner är tillgängliga utan inloggning.",
            "- Köp i appen: ett engångsköp (produkt-id `unlock_app`) efter tre dygns provperiod; betalningen sköts av Google Play.", ""]
     for code, (lang, short, full) in L.items():
-        full = full.rstrip() + "\n\n" + TRIAL[code]
+        full = with_features(full, code).rstrip() + "\n\n" + TRIAL[code]
         for text in (TITLE, short, full):
             if re.search(r"\b(free|gratis|gratuit\w*)\b", text, re.I):
                 problems.append(f"{code}: ordet free/gratis/gratuit får inte användas")
@@ -109,10 +154,36 @@ def main():
                 f"**Kort beskrivning** ({len(short)} tecken)", "", "```", short, "```", "",
                 f"**Fullständig beskrivning** ({len(full)} tecken)", "", "```", full, "```", ""]
     open(os.path.join(here, "LISTING.md"), "w", encoding="utf-8").write("\n".join(out))
+    write_appstore(here, problems)
     print(f"{len(L)} språk skrivna till play-store/LISTING.md")
     if problems:
         print("FÖR LÅNGT:", *problems, sep="\n  ")
         raise SystemExit(1)
+
+
+# App Store-språk för Play-koderna
+APPLE_LOCALE = {"en-US": "English (U.S.), även English (Canada)", "es-419": "Spanish (Mexico)", "fr-CA": "French (Canada)"}
+
+
+def write_appstore(here, problems):
+    """APPSTORE.md: beskrivning och reklamtext för App Store Connect, med App Store i stället för Google Play."""
+    out = ["# App Store – butikstexter för North American Concert Halls", "",
+           "Klistra in under *App Store Connect → appen → versionen → (språk)*. Genereras av `listing.py`.",
+           "Gränser: namn 30, underrubrik 30, reklamtext 170, beskrivning 4 000 tecken.",
+           "Reklamtexten (Promotional Text) är den korta beskrivningen; den kan ändras utan ny granskning.", ""]
+    for code, (lang, short, full) in L.items():
+        desc = with_features(full, code).rstrip() + "\n\n" + apple_trial(code)
+        assert "Google" not in desc, code
+        if re.search(r"\b(free|gratis|gratuit\w*)\b", desc, re.I):
+            problems.append(f"App Store {code}: ordet free/gratis/gratuit får inte användas")
+        if len(desc) > 4000:
+            problems.append(f"App Store {code}: {len(desc)} > 4000")
+        if len(short) > 170:
+            problems.append(f"App Store {code} reklamtext: {len(short)} > 170")
+        out += [f"## {lang} – {APPLE_LOCALE[code]}", "", f"**Reklamtext** ({len(short)} tecken)", "", "```", short, "```", "",
+                f"**Beskrivning** ({len(desc)} tecken)", "", "```", desc, "```", ""]
+    open(os.path.join(here, "APPSTORE.md"), "w", encoding="utf-8").write("\n".join(out))
+    print(f"{len(L)} språk skrivna till play-store/APPSTORE.md")
 
 
 if __name__ == "__main__":

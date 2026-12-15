@@ -88,3 +88,22 @@ IOS_WELCOME = {
     "tr": "{app} uygulamasını üç gün boyunca deneyebilirsiniz. Ardından uygulamanın kilidi App Store'da tek seferlik bir satın alımla kalıcı olarak açılabilir. Deneme süresi bitmeden bir gün önce bir hatırlatma alırsınız.",
     "ru": "Вы можете пробовать {app} в течение трёх дней. После этого приложение можно разблокировать навсегда разовой покупкой в App Store. За день до окончания пробного периода вы получите напоминание.",
 }
+
+# Apple (5.6, 3.1.1): det ska framgå före och under provperioden vad som händer när den slutar, och köpet ska
+# alltid gå att nå (inte bara på låssidan). (rubrik/knapp "Lås upp appen", vad som låses)
+IOS_UNLOCK = {
+ "en": ("Unlock the app", "When the trial period ends, the concert list is locked until you buy the app. Nothing is charged automatically."),
+ "fr": ("Débloquer l'app", "À la fin de la période d'essai, la liste des concerts est verrouillée jusqu'à l'achat de l'app. Rien n'est prélevé automatiquement."),
+ "es": ("Desbloquear la app", "Cuando termina el periodo de prueba, la lista de conciertos se bloquea hasta que compres la app. No se cobra nada automáticamente."),
+}
+IOS_UNLOCK_KEYS = ["unlock_title", "trial_lock_note"]
+for _l, _v in IOS_UNLOCK.items():
+    assert len(_v) == len(IOS_UNLOCK_KEYS), _l
+    assert not any(w in " ".join(_v).lower() for w in ("gratis", " free", "kostenlos", "ücretsiz", "бесплатн")), _l
+
+# Texten i iPhones fråga om positionen (InfoPlist.strings, NSLocationWhenInUseUsageDescription)
+IOS_LOCATION_USAGE = {
+ "en": "Your location is used to show concerts near you. It is used only on the phone and is not stored.",
+ "fr": "Votre position sert à afficher les concerts près de vous. Elle n'est utilisée que sur le téléphone et n'est pas conservée.",
+ "es": "Tu ubicación se usa para mostrar conciertos cerca de ti. Solo se usa en el teléfono y no se guarda.",
+}
