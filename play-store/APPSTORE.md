@@ -28,7 +28,7 @@ North American Concert Halls gathers the calendars of concert halls and festival
 • Map with all the concert halls – tap one to see what is on there
 • Near me: concerts within 50 km (30 miles) of where you are; your location stays on the phone
 • Save concerts with the star and get a reminder the evening before or two hours before
-• Home screen widget with the next concerts
+• Home screen widget with the concerts near you (within 30 miles), or in a country you choose
 • Times are always the hall's local time, marked with the time zone (ET, CT, MT, PT)
 • Sold-out and canceled concerts are marked when the concert hall publishes it
 • Works offline with the most recently downloaded list
@@ -65,7 +65,7 @@ North American Concert Halls reúne la programación de salas de conciertos y fe
 • Mapa con todas las salas de conciertos: toca una para ver qué se programa allí
 • Cerca de mí: conciertos a menos de 50 km de donde estás; tu ubicación se queda en el teléfono
 • Guarda conciertos con la estrella y recibe un recordatorio la tarde anterior o dos horas antes
-• Widget para la pantalla de inicio con los próximos conciertos
+• Widget para la pantalla de inicio con los conciertos cerca de ti (a menos de 50 km) o en el país que elijas
 • Los horarios siempre son la hora local de la sala, con la zona horaria (ET, CT, MT, PT)
 • Los conciertos agotados y cancelados se marcan cuando la sala lo publica
 • Funciona sin conexión con la última lista descargada
@@ -102,7 +102,7 @@ North American Concert Halls rassemble la programmation des salles de concert et
 • Carte de toutes les salles de concert – touchez-en une pour voir ce qui y est présenté
 • Près de moi : les concerts dans un rayon de 50 km; votre position reste sur le téléphone
 • Enregistrez des concerts avec l'étoile et recevez un rappel la veille au soir ou deux heures avant
-• Widget pour l'écran d'accueil avec les prochains concerts
+• Widget pour l'écran d'accueil avec les concerts près de vous (à moins de 50 km) ou dans le pays de votre choix
 • Les heures sont toujours celles de la salle, avec le fuseau horaire (ET, CT, MT, PT)
 • Les concerts complets et annulés sont indiqués lorsque la salle le publie
 • Fonctionne hors ligne avec la dernière liste téléchargée
