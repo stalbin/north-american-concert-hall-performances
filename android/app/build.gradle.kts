@@ -87,6 +87,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     // Engångsköpet (Google Play kräver version 8 eller senare)
     implementation("com.android.billingclient:billing:8.0.0")
+    // Köpbiblioteket drar in Play-tjänster med en gammal androidx.fragment (1.1.0, Play varnar för den); den nya
+    // versionen gäller i stället
+    implementation("androidx.fragment:fragment:1.9.2")
 
     // Kartan (MapLibre med kartbilder från OpenFreeMap, utan nyckel) och widgeten för hemskärmen
     implementation("org.maplibre.gl:android-sdk:13.8.0")
