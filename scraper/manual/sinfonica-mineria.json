@@ -1,12 +1,32 @@
 [
  {
-  "title": "Concierto Navidad Sinfónica",
-  "date": "2026-12-01",
+  "title": "Music by Elton John and Billy Joel",
+  "date": "2027-01-11",
+  "time": "19:30",
+  "genre": "Orkester",
+  "venue": "Auditorio Nacional",
+  "url": "https://mineria.org.mx/en/conciertos/music-of-elton-john-and-billy-joel/",
+  "ticketUrl": "https://mineria.org.mx/en/conciertos/music-of-elton-john-and-billy-joel/",
+  "note": ""
+ },
+ {
+  "title": "México Sinfónico",
+  "date": "2027-02-10",
   "time": "20:00",
   "genre": "Orkester",
   "venue": "",
-  "url": "https://mineria.org.mx/conciertos/navidad-sinfonica-2-2/",
-  "ticketUrl": "https://boletoscultura.unam.mx/eventperformances.asp?evt=1612",
+  "url": "https://mineria.org.mx/en/conciertos/mexico-sinfonico/",
+  "ticketUrl": "https://mineria.org.mx/en/conciertos/mexico-sinfonico/",
+  "note": ""
+ },
+ {
+  "title": "México Sinfónico",
+  "date": "2027-02-12",
+  "time": "20:00",
+  "genre": "Orkester",
+  "venue": "",
+  "url": "https://mineria.org.mx/en/conciertos/mexico-sinfonico-2/",
+  "ticketUrl": "https://mineria.org.mx/en/conciertos/mexico-sinfonico-2/",
   "note": ""
  }
 ]
